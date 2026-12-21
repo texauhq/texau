@@ -37,6 +37,8 @@
 
 ---
 
+https://github.com/user-attachments/assets/21288b2a-576a-44b9-8c49-9e74385b4281
+
 ## Why TexAu
 
 TexAu has been building GTM data and automation infrastructure since **2019**. This repository is the **open-source, self-hosted edition** (`EDITION=oss`): a spreadsheet-like workspace backed by Go services, Postgres, Redis, RabbitMQ, and MinIO.
