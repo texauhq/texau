@@ -97,6 +97,16 @@ cd texau
 make up
 ```
 
+**Windows (PowerShell):** `make up` uses `sh` (run it from **Git Bash** or **WSL2**). To start directly from PowerShell without `make`:
+
+```powershell
+git clone https://github.com/texauhq/texau.git
+cd texau
+.\scripts\up.ps1
+```
+
+Pass `-Build` (`.\scripts\up.ps1 -Build`) to force a rebuild.
+
 First time here? Follow [Getting started](docs/public/getting-started.md).
 
 ### What `make up` does
