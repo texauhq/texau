@@ -2,39 +2,12 @@ package gateway
 
 import (
 	"bytes"
-	"context"
-	"strings"
-	"testing"
-	"time"
-
-	"github.com/redis/go-redis/v9"
 	"github.com/texauhq/texau-v3-workflows/pkg/clients/edition"
 	"github.com/texauhq/texau-v3-workflows/services/backend/clients"
 	"github.com/texauhq/texau-v3-workflows/services/backend/entities"
+	"strings"
+	"testing"
 )
-
-// rawRedis is a RedisClient whose raw client is non-nil but never dialled.
-type rawRedis struct{}
-
-func (rawRedis) Get(context.Context, string) (string, error) { return "", nil }
-func (rawRedis) Set(context.Context, string, string, time.Duration) error {
-	return nil
-}
-func (rawRedis) SetNX(context.Context, string, string, time.Duration) (bool, error) {
-	return false, nil
-}
-func (rawRedis) Del(context.Context, ...string) error             { return nil }
-func (rawRedis) GetDel(context.Context, string) (string, error)   { return "", nil }
-func (rawRedis) Exists(context.Context, ...string) (int64, error) { return 0, nil }
-func (rawRedis) Publish(context.Context, string, string) error    { return nil }
-func (rawRedis) Close() error                                     { return nil }
-func (rawRedis) DeleteByPattern(context.Context, string) error    { return nil }
-func (rawRedis) IncrExpire(context.Context, string, time.Duration) (int64, error) {
-	return 0, nil
-}
-func (rawRedis) GetRawClient() *redis.Client {
-	return redis.NewClient(&redis.Options{Addr: "127.0.0.1:1"})
-}
 
 func gatewayLogger(buf *bytes.Buffer) *clients.Logger {
 	logger := clients.NewLogger(&entities.Config{LogLevel: "info"})

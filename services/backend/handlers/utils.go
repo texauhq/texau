@@ -5,7 +5,6 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/texauhq/texau-v3-workflows/services/backend/errors"
-	"github.com/texauhq/texau-v3-workflows/services/backend/utils"
 	"github.com/texauhq/texau-v3-workflows/services/backend/validation"
 )
 
@@ -72,12 +71,6 @@ func respondSuccess(ctx *gin.Context, statusCode int, message string, data inter
 // respondCreated is a convenience function for 201 Created responses
 func respondCreated(ctx *gin.Context, message string, data interface{}) {
 	respondSuccess(ctx, http.StatusCreated, message, data)
-}
-
-// isAllowedRedirectURL validates that a URL belongs to the allowed frontend domain.
-// Prevents open redirect attacks where an attacker sets successUrl/cancelUrl to a phishing site.
-func isAllowedRedirectURL(redirectURL string, frontendURL string) bool {
-	return utils.IsAllowedRedirectURL(redirectURL, frontendURL)
 }
 
 // stringContains checks if a string contains a substring

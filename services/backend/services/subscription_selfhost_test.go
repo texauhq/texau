@@ -34,7 +34,6 @@ type selfHostRepo struct {
 	org         *models.Organization
 	orgLoads    int
 
-	trialCredits        int
 	grantedTrialCredits int
 }
 
@@ -133,10 +132,6 @@ func captureLogger() (*clients.Logger, *bytes.Buffer) {
 
 func billingOffConfig() *entities.Config {
 	return &entities.Config{Features: edition.Defaults(edition.OSS)}
-}
-
-func billingOnConfig() *entities.Config {
-	return &entities.Config{Features: edition.Defaults(edition.Hosted)}
 }
 
 func selfHostPlans() map[string]*models.Plan {

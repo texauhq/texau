@@ -35,13 +35,9 @@ type boundServiceMock struct {
 	runReq       *requests.RunTableRequest
 	importReq    *requests.CreateImportRequest
 	scheduleWS   string
-	invoiceOrg   string
-	usageOrg     string
-	usageWS      string
 	choicesWS    string
 	choicesAcct  string
 	milestoneWS  string
-	cleanupOrgID string
 	orgUserID    string
 	orgID        string
 	tableUpdates map[string]interface{}
