@@ -1,0 +1,3621 @@
+[
+    {
+        "schema": [
+            {
+                "name": "email_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.email_count"
+            },
+            {
+                "name": "email",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.emails[*]"
+            },
+            {
+                "name": "url_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.url_count"
+            },
+            {
+                "name": "url",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.urls[*]"
+            }
+        ],
+        "actionKey": "extract-urls-emails-texau"
+    },
+    {
+        "schema": [
+            {
+                "name": "call_id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.calls[*].metaData.id"
+            },
+            {
+                "name": "title",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.calls[*].metaData.title"
+            },
+            {
+                "name": "started",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.calls[*].metaData.started"
+            },
+            {
+                "name": "duration",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.calls[*].metaData.duration"
+            },
+            {
+                "name": "url",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.calls[*].metaData.url"
+            },
+            {
+                "name": "parties",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.calls[*].parties"
+            },
+            {
+                "name": "brief",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.calls[*].content.brief"
+            },
+            {
+                "name": "key_points",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.calls[*].content.keyPoints"
+            },
+            {
+                "name": "topics",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.calls[*].content.topics"
+            },
+            {
+                "name": "next_cursor",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.records.cursor"
+            }
+        ],
+        "actionKey": "gong-get-calls-extensive"
+    },
+    {
+        "schema": [
+            {
+                "name": "call_id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.callTranscripts[*].callId"
+            },
+            {
+                "name": "transcript",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.callTranscripts[*].transcript"
+            },
+            {
+                "name": "next_cursor",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.records.cursor"
+            }
+        ],
+        "actionKey": "gong-get-call-transcript"
+    },
+    {
+        "schema": [
+            {
+                "name": "document_id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.data.documentId"
+            },
+            {
+                "name": "replies",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.replies"
+            },
+            {
+                "name": "write_control",
+                "type": "object",
+                "optional": true,
+                "outputPath": "$.data.writeControl"
+            }
+        ],
+        "actionKey": "google-docs-append-text"
+    },
+    {
+        "schema": [
+            {
+                "name": "document_id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.data.documentId"
+            },
+            {
+                "name": "occurrences_changed",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.replies[0].replaceAllText.occurrencesChanged"
+            },
+            {
+                "name": "replies",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.replies"
+            }
+        ],
+        "actionKey": "google-docs-replace-placeholders"
+    },
+    {
+        "schema": [
+            {
+                "name": "title",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.properties.title"
+            },
+            {
+                "name": "sheets",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.sheets"
+            }
+        ],
+        "actionKey": "google-sheets-get-metadata"
+    },
+    {
+        "schema": [
+            {
+                "name": "range",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.range"
+            },
+            {
+                "name": "major_dimension",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.majorDimension"
+            },
+            {
+                "name": "values",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.values"
+            }
+        ],
+        "actionKey": "google-sheets-read-range"
+    },
+    {
+        "schema": [
+            {
+                "name": "campaign_id",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.items[*].id"
+            },
+            {
+                "name": "campaign_name",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.items[*].name"
+            },
+            {
+                "name": "campaign_status",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.items[*].status"
+            },
+            {
+                "name": "campaign_creation_time",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.items[*].creationTime"
+            },
+            {
+                "name": "linkedin_user_list_name",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.items[*].linkedInUserListName"
+            },
+            {
+                "name": "progress_total_user",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.items[*].progressStats.totalUsers"
+            },
+            {
+                "name": "progress_total_user_finished",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.items[*].progressStats.totalUsersFinished"
+            },
+            {
+                "name": "total_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.totalCount"
+            }
+        ],
+        "actionKey": "heyreach-get-all-campaigns"
+    },
+    {
+        "schema": [
+            {
+                "name": "from_object_id",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.fromObjectId"
+            },
+            {
+                "name": "to_object_id",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.toObjectId"
+            },
+            {
+                "name": "labels",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.labels"
+            }
+        ],
+        "actionKey": "hubspot-create-crm-association"
+    },
+    {
+        "schema": [
+            {
+                "name": "user_id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.results[*].id"
+            },
+            {
+                "name": "user_email",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.results[*].email"
+            },
+            {
+                "name": "user_primary_team_id",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.results[*].primaryTeamId"
+            },
+            {
+                "name": "user_role_id",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.results[*].roleId"
+            },
+            {
+                "name": "user_secondary_team_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.results[*].secondaryTeamIds[*]"
+            },
+            {
+                "name": "user_super_admin_flag",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.results[*].superAdmin"
+            }
+        ],
+        "actionKey": "hubspot-list-users"
+    },
+    {
+        "schema": [
+            {
+                "name": "campaign_id",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.items[*].id"
+            },
+            {
+                "name": "campaign_name",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.items[*].name"
+            },
+            {
+                "name": "campaign_status",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.items[*].status"
+            },
+            {
+                "name": "campaign_organization",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.items[*].organization"
+            },
+            {
+                "name": "campaign_owner",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.items[*].owned_by"
+            },
+            {
+                "name": "campaign_created_timestamp",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.items[*].timestamp_created"
+            },
+            {
+                "name": "next_starting_after",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.next_starting_after"
+            }
+        ],
+        "actionKey": "instantly-list-campaigns"
+    },
+    {
+        "schema": [
+            {
+                "name": "conversation_id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.id"
+            },
+            {
+                "name": "title",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.title"
+            },
+            {
+                "name": "state",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.state"
+            },
+            {
+                "name": "priority",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.priority"
+            },
+            {
+                "name": "created_at",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.created_at"
+            },
+            {
+                "name": "updated_at",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.updated_at"
+            },
+            {
+                "name": "source_body",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.source.body"
+            },
+            {
+                "name": "conversation_parts",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.conversation_parts.conversation_parts"
+            }
+        ],
+        "actionKey": "intercom-get-conversation"
+    },
+    {
+        "schema": [
+            {
+                "name": "campaign_id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.._id"
+            },
+            {
+                "name": "campaign_name",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..name"
+            },
+            {
+                "name": "label",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$..labels"
+            },
+            {
+                "name": "created_at",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..createdAt"
+            },
+            {
+                "name": "created_by_user_id",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..createdBy"
+            },
+            {
+                "name": "status",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..status"
+            },
+            {
+                "name": "sequence_id",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..sequenceId"
+            },
+            {
+                "name": "schedule_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$..scheduleIds"
+            },
+            {
+                "name": "team_id",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..teamId"
+            },
+            {
+                "name": "has_error",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$..hasError"
+            },
+            {
+                "name": "error",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$..errors"
+            },
+            {
+                "name": "creator_user_id",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..creator.userId"
+            },
+            {
+                "name": "creator_email",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..creator.userEmail"
+            },
+            {
+                "name": "sender_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$..senders[*].id"
+            },
+            {
+                "name": "sender_email",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$..senders[*].email"
+            },
+            {
+                "name": "sender_mailbox_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$..senders[*].sendUserMailboxId"
+            }
+        ],
+        "actionKey": "lemlist-get-many-campaigns"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "title",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.title"
+            },
+            {
+                "name": "value",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.value"
+            },
+            {
+                "name": "currency",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.currency"
+            },
+            {
+                "name": "pipeline_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.pipeline_id"
+            },
+            {
+                "name": "stage_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.stage_id"
+            },
+            {
+                "name": "person_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.person_id"
+            },
+            {
+                "name": "org_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.org_id"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.owner_id"
+            },
+            {
+                "name": "expected_close_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.expected_close_date"
+            },
+            {
+                "name": "creator_user_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.creator_user_id"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.add_time"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.update_time"
+            },
+            {
+                "name": "status",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.status"
+            },
+            {
+                "name": "probability_out",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.probability"
+            },
+            {
+                "name": "lost_reason_out",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.lost_reason"
+            },
+            {
+                "name": "visible_to_out",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.visible_to"
+            },
+            {
+                "name": "close_time_out",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.close_time"
+            },
+            {
+                "name": "won_time_out",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.won_time"
+            },
+            {
+                "name": "lost_time_out",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.lost_time"
+            },
+            {
+                "name": "stage_change_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.stage_change_time"
+            },
+            {
+                "name": "local_won_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.local_won_date"
+            },
+            {
+                "name": "local_lost_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.local_lost_date"
+            },
+            {
+                "name": "local_close_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.local_close_date"
+            },
+            {
+                "name": "custom_field_out",
+                "type": "object",
+                "optional": true,
+                "outputPath": "$.data.custom_fields"
+            },
+            {
+                "name": "label_id_output",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.label_ids[*]"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_deleted"
+            },
+            {
+                "name": "origin",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.origin"
+            },
+            {
+                "name": "origin_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.origin_id"
+            },
+            {
+                "name": "channel_output",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.channel"
+            },
+            {
+                "name": "channel_id_output",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.channel_id"
+            },
+            {
+                "name": "acv",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.acv"
+            },
+            {
+                "name": "arr",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.arr"
+            },
+            {
+                "name": "mrr",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.mrr"
+            },
+            {
+                "name": "is_archived_output",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_archived"
+            },
+            {
+                "name": "archive_time_output",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.archive_time"
+            }
+        ],
+        "actionKey": "pipedrive-create-deal"
+    },
+    {
+        "schema": [
+            {
+                "name": "success",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.success"
+            },
+            {
+                "name": "organization_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "organization_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.name"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.add_time"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_deleted"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.owner_id"
+            },
+            {
+                "name": "visible_to",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.visible_to"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.update_time"
+            },
+            {
+                "name": "address_full",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.value"
+            },
+            {
+                "name": "address_country",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.country"
+            },
+            {
+                "name": "address_locality",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.locality"
+            },
+            {
+                "name": "address_postal_code",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.postal_code"
+            },
+            {
+                "name": "address_admin_area_level_1",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.admin_area_level_1"
+            },
+            {
+                "name": "address_admin_area_level_2",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.admin_area_level_2"
+            },
+            {
+                "name": "address_route",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.route"
+            },
+            {
+                "name": "address_street_number",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.street_number"
+            },
+            {
+                "name": "address_sublocality",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.sublocality"
+            },
+            {
+                "name": "address_subpremise",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.subpremise"
+            },
+            {
+                "name": "formatted_address",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.formatted_address"
+            },
+            {
+                "name": "annual_revenue",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.annual_revenue"
+            },
+            {
+                "name": "employee_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.employee_count"
+            },
+            {
+                "name": "industry",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.industry"
+            },
+            {
+                "name": "label_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.label_ids[*]"
+            },
+            {
+                "name": "linkedin_url",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.linkedin"
+            },
+            {
+                "name": "website",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.website"
+            }
+        ],
+        "actionKey": "pipedrive-create-organizations"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "unique_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.name"
+            },
+            {
+                "name": "first_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.first_name"
+            },
+            {
+                "name": "last_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.last_name"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.owner_id"
+            },
+            {
+                "name": "org_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.org_id"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.add_time"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.update_time"
+            },
+            {
+                "name": "visible_to",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.visible_to"
+            },
+            {
+                "name": "label_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.label_ids[*]"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_deleted"
+            },
+            {
+                "name": "primary_email",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.emails[?(@.primary==true)].value"
+            },
+            {
+                "name": "primary_mobile_number",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.phones[?(@.primary==true)].value"
+            }
+        ],
+        "actionKey": "pipedrive-create-person"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data[*].id"
+            },
+            {
+                "name": "title",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data[*].title"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].owner_id"
+            },
+            {
+                "name": "creator_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].creator_id"
+            },
+            {
+                "name": "label_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].label_ids[*]"
+            },
+            {
+                "name": "person_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data[*].person_id"
+            },
+            {
+                "name": "organization_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data[*].organization_id"
+            },
+            {
+                "name": "source_name",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].source_name"
+            },
+            {
+                "name": "origin",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].origin"
+            },
+            {
+                "name": "channel",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].channel"
+            },
+            {
+                "name": "channel_id",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].channel_id"
+            },
+            {
+                "name": "is_archived",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data[*].is_archived"
+            },
+            {
+                "name": "was_seen",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data[*].was_seen"
+            },
+            {
+                "name": "value_amount",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data[*].value.amount"
+            },
+            {
+                "name": "value_currency",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data[*].value.currency"
+            },
+            {
+                "name": "expected_close_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].expected_close_date"
+            },
+            {
+                "name": "next_activity_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].next_activity_id"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].add_time"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].update_time"
+            },
+            {
+                "name": "visible_to",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].visible_to"
+            },
+            {
+                "name": "cc_email",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].cc_email"
+            }
+        ],
+        "actionKey": "pipedrive-get-all-leads"
+    },
+    {
+        "schema": [
+            {
+                "name": "success",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.success"
+            },
+            {
+                "name": "id_out",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "title",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.title"
+            },
+            {
+                "name": "creator_user_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.creator_user_id"
+            },
+            {
+                "name": "value",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.value"
+            },
+            {
+                "name": "currency",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.currency"
+            },
+            {
+                "name": "person_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.person_id"
+            },
+            {
+                "name": "org_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.org_id"
+            },
+            {
+                "name": "pipeline_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.pipeline_id"
+            },
+            {
+                "name": "stage_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.stage_id"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.owner_id"
+            },
+            {
+                "name": "status",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.status"
+            },
+            {
+                "name": "probability",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.probability"
+            },
+            {
+                "name": "lost_reason",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.lost_reason"
+            },
+            {
+                "name": "visible_to",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.visible_to"
+            },
+            {
+                "name": "expected_close_date",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.expected_close_date"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.add_time"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.update_time"
+            },
+            {
+                "name": "close_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.close_time"
+            },
+            {
+                "name": "won_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.won_time"
+            },
+            {
+                "name": "first_won_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.first_won_time"
+            },
+            {
+                "name": "lost_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.lost_time"
+            },
+            {
+                "name": "stage_change_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.stage_change_time"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_deleted"
+            },
+            {
+                "name": "is_archived",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_archived"
+            },
+            {
+                "name": "origin",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.origin"
+            },
+            {
+                "name": "source_lead_id",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.source_lead_id"
+            },
+            {
+                "name": "next_activity_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.next_activity_id"
+            },
+            {
+                "name": "last_activity_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.last_activity_id"
+            },
+            {
+                "name": "product_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.products_count"
+            },
+            {
+                "name": "file_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.files_count"
+            },
+            {
+                "name": "note_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.notes_count"
+            },
+            {
+                "name": "follower_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.followers_count"
+            },
+            {
+                "name": "email_message_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.email_messages_count"
+            },
+            {
+                "name": "activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.activities_count"
+            },
+            {
+                "name": "done_activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.done_activities_count"
+            },
+            {
+                "name": "undone_activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.undone_activities_count"
+            },
+            {
+                "name": "participant_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.participants_count"
+            },
+            {
+                "name": "last_incoming_mail_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.last_incoming_mail_time"
+            },
+            {
+                "name": "last_outgoing_mail_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.last_outgoing_mail_time"
+            },
+            {
+                "name": "smart_bcc_email",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.smart_bcc_email"
+            },
+            {
+                "name": "local_won_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.local_won_date"
+            },
+            {
+                "name": "local_lost_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.local_lost_date"
+            },
+            {
+                "name": "local_close_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.local_close_date"
+            },
+            {
+                "name": "label_id_output",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.label_ids[*]"
+            },
+            {
+                "name": "custom_field_out",
+                "type": "object",
+                "optional": true,
+                "outputPath": "$.data.custom_fields"
+            },
+            {
+                "name": "origin_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.origin_id"
+            },
+            {
+                "name": "channel_output",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.channel"
+            },
+            {
+                "name": "channel_id_output",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.channel_id"
+            },
+            {
+                "name": "acv",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.acv"
+            },
+            {
+                "name": "arr",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.arr"
+            },
+            {
+                "name": "mrr",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.mrr"
+            },
+            {
+                "name": "archive_time_output",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.archive_time"
+            }
+        ],
+        "actionKey": "pipedrive-get-deal-details"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "unique_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.name"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.add_time"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.update_time"
+            },
+            {
+                "name": "visible_to",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.visible_to"
+            },
+            {
+                "name": "custom_fields",
+                "type": "object",
+                "optional": true,
+                "outputPath": "$.data.custom_fields"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.owner_id"
+            },
+            {
+                "name": "label_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.label_ids[*]"
+            },
+            {
+                "name": "website",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.website"
+            },
+            {
+                "name": "linkedin_url",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.linkedin"
+            },
+            {
+                "name": "industry",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.industry"
+            },
+            {
+                "name": "annual_revenue",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.annual_revenue"
+            },
+            {
+                "name": "employee_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.employee_count"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_deleted"
+            },
+            {
+                "name": "next_activity_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.next_activity_id"
+            },
+            {
+                "name": "last_activity_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.last_activity_id"
+            },
+            {
+                "name": "open_deal_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.open_deals_count"
+            },
+            {
+                "name": "related_open_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.related_open_deals_count"
+            },
+            {
+                "name": "closed_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.closed_deals_count"
+            },
+            {
+                "name": "related_closed_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.related_closed_deals_count"
+            },
+            {
+                "name": "email_message_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.email_messages_count"
+            },
+            {
+                "name": "people_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.people_count"
+            },
+            {
+                "name": "activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.activities_count"
+            },
+            {
+                "name": "done_activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.done_activities_count"
+            },
+            {
+                "name": "undone_activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.undone_activities_count"
+            },
+            {
+                "name": "file_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.files_count"
+            },
+            {
+                "name": "note_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.notes_count"
+            },
+            {
+                "name": "follower_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.followers_count"
+            },
+            {
+                "name": "won_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.won_deals_count"
+            },
+            {
+                "name": "related_won_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.related_won_deals_count"
+            },
+            {
+                "name": "lost_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.lost_deals_count"
+            },
+            {
+                "name": "related_lost_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.related_lost_deals_count"
+            },
+            {
+                "name": "address_value",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.value"
+            },
+            {
+                "name": "address_subpremise",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.subpremise"
+            },
+            {
+                "name": "address_street_number",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.street_number"
+            },
+            {
+                "name": "address_route",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.route"
+            },
+            {
+                "name": "address_sublocality",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.sublocality"
+            },
+            {
+                "name": "address_locality",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.locality"
+            },
+            {
+                "name": "address_admin_area_level_1",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.admin_area_level_1"
+            },
+            {
+                "name": "address_admin_area_level_2",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.admin_area_level_2"
+            },
+            {
+                "name": "address_country",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.country"
+            },
+            {
+                "name": "address_postal_code",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.postal_code"
+            },
+            {
+                "name": "address_formatted_address",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.formatted_address"
+            },
+            {
+                "name": "smart_bcc_email",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.smart_bcc_email"
+            }
+        ],
+        "actionKey": "pipedrive-get-organization"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "unique_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.name"
+            },
+            {
+                "name": "first_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.first_name"
+            },
+            {
+                "name": "last_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.last_name"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.owner_id"
+            },
+            {
+                "name": "org_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.org_id"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_deleted"
+            },
+            {
+                "name": "visible_to",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.visible_to"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.add_time"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.update_time"
+            },
+            {
+                "name": "next_activity_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.next_activity_id"
+            },
+            {
+                "name": "last_activity_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.last_activity_id"
+            },
+            {
+                "name": "open_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.open_deals_count"
+            },
+            {
+                "name": "related_open_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.related_open_deals_count"
+            },
+            {
+                "name": "closed_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.closed_deals_count"
+            },
+            {
+                "name": "related_closed_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.related_closed_deals_count"
+            },
+            {
+                "name": "won_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.won_deals_count"
+            },
+            {
+                "name": "related_won_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.related_won_deals_count"
+            },
+            {
+                "name": "lost_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.lost_deals_count"
+            },
+            {
+                "name": "related_lost_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.related_lost_deals_count"
+            },
+            {
+                "name": "participant_open_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.participant_open_deals_count"
+            },
+            {
+                "name": "participant_closed_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.participant_closed_deals_count"
+            },
+            {
+                "name": "email_message_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.email_messages_count"
+            },
+            {
+                "name": "activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.activities_count"
+            },
+            {
+                "name": "done_activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.done_activities_count"
+            },
+            {
+                "name": "undone_activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.undone_activities_count"
+            },
+            {
+                "name": "file_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.files_count"
+            },
+            {
+                "name": "note_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.notes_count"
+            },
+            {
+                "name": "follower_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.followers_count"
+            },
+            {
+                "name": "last_incoming_mail_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.last_incoming_mail_time"
+            },
+            {
+                "name": "last_outgoing_mail_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.last_outgoing_mail_time"
+            },
+            {
+                "name": "primary_email",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.emails[0].value"
+            },
+            {
+                "name": "primary_mobile_number",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.phones[0].value"
+            },
+            {
+                "name": "smart_bcc_email",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.smart_bcc_email"
+            },
+            {
+                "name": "label_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.label_ids[*]"
+            }
+        ],
+        "actionKey": "pipedrive-get-person"
+    },
+    {
+        "schema": [
+            {
+                "name": "person_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data[*].id"
+            },
+            {
+                "name": "full_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data[*].name"
+            },
+            {
+                "name": "first_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data[*].first_name"
+            },
+            {
+                "name": "last_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data[*].last_name"
+            },
+            {
+                "name": "email",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data[*].emails[?(@.primary==true)].value"
+            },
+            {
+                "name": "primary_mobile_number",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data[*].phones[?(@.primary==true)].value"
+            },
+            {
+                "name": "org_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data[*].org_id"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data[*].owner_id"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data[*].is_deleted"
+            },
+            {
+                "name": "visible_to",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].visible_to"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].add_time"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].update_time"
+            },
+            {
+                "name": "next_activity_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].next_activity_id"
+            },
+            {
+                "name": "last_activity_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].last_activity_id"
+            },
+            {
+                "name": "open_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].open_deals_count"
+            },
+            {
+                "name": "closed_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].closed_deals_count"
+            },
+            {
+                "name": "won_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].won_deals_count"
+            },
+            {
+                "name": "lost_deal_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].lost_deals_count"
+            },
+            {
+                "name": "activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].activities_count"
+            },
+            {
+                "name": "done_activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].done_activities_count"
+            },
+            {
+                "name": "undone_activity_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].undone_activities_count"
+            },
+            {
+                "name": "email_message_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].email_messages_count"
+            },
+            {
+                "name": "file_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].files_count"
+            },
+            {
+                "name": "note_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].notes_count"
+            },
+            {
+                "name": "follower_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].followers_count"
+            },
+            {
+                "name": "last_incoming_mail_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].last_incoming_mail_time"
+            },
+            {
+                "name": "last_outgoing_mail_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].last_outgoing_mail_time"
+            },
+            {
+                "name": "smart_bcc_email",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data[*].smart_bcc_email"
+            },
+            {
+                "name": "label_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].label_ids[*]"
+            },
+            {
+                "name": "next_cursor_token",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.additional_data.next_cursor"
+            }
+        ],
+        "actionKey": "pipedrive-get-persons"
+    },
+    {
+        "schema": [
+            {
+                "name": "success",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.success"
+            },
+            {
+                "name": "company_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.additional_data.company_id"
+            },
+            {
+                "name": "user_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data[*].id"
+            },
+            {
+                "name": "user_name",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.data[*].name"
+            },
+            {
+                "name": "user_email",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.data[*].email"
+            },
+            {
+                "name": "user_mobile_number",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[*].phone"
+            },
+            {
+                "name": "user_active_flag",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data[*].active_flag"
+            },
+            {
+                "name": "user_is_admin_numeric",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].is_admin"
+            },
+            {
+                "name": "user_is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data[*].is_deleted"
+            },
+            {
+                "name": "user_is_you",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data[*].is_you"
+            },
+            {
+                "name": "user_role_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].role_id"
+            },
+            {
+                "name": "user_default_currency",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[*].default_currency"
+            },
+            {
+                "name": "user_last_login",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[*].last_login"
+            },
+            {
+                "name": "user_created_at",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[*].created"
+            },
+            {
+                "name": "user_modified_at",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[*].modified"
+            },
+            {
+                "name": "user_locale",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[*].locale"
+            },
+            {
+                "name": "user_timezone_name",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[*].timezone_name"
+            },
+            {
+                "name": "user_timezone_offset",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[*].timezone_offset"
+            },
+            {
+                "name": "user_language_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data[*].lang"
+            },
+            {
+                "name": "user_has_created_company",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data[*].has_created_company"
+            },
+            {
+                "name": "user_icon_url",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[*].icon_url"
+            },
+            {
+                "name": "user_access_apps",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].access[*].app"
+            },
+            {
+                "name": "user_access_is_admin",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].access[*].admin"
+            },
+            {
+                "name": "user_access_permission_set_ids",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].access[*].permission_set_id"
+            }
+        ],
+        "actionKey": "pipedrive-list-users"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "title",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.title"
+            },
+            {
+                "name": "value",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.value"
+            },
+            {
+                "name": "currency",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.currency"
+            },
+            {
+                "name": "pipeline_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.pipeline_id"
+            },
+            {
+                "name": "stage_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.stage_id"
+            },
+            {
+                "name": "person_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.person_id"
+            },
+            {
+                "name": "org_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.org_id"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.owner_id"
+            },
+            {
+                "name": "expected_close_date_out",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.expected_close_date"
+            },
+            {
+                "name": "creator_user_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.creator_user_id"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.add_time"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.update_time"
+            },
+            {
+                "name": "status",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.status"
+            },
+            {
+                "name": "probability_out",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.probability"
+            },
+            {
+                "name": "lost_reason_out",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.lost_reason"
+            },
+            {
+                "name": "visible_to_out",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.visible_to"
+            },
+            {
+                "name": "close_time_out",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.close_time"
+            },
+            {
+                "name": "won_time_out",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.won_time"
+            },
+            {
+                "name": "lost_time_out",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.lost_time"
+            },
+            {
+                "name": "stage_change_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.stage_change_time"
+            },
+            {
+                "name": "local_won_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.local_won_date"
+            },
+            {
+                "name": "local_lost_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.local_lost_date"
+            },
+            {
+                "name": "local_close_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.local_close_date"
+            },
+            {
+                "name": "custom_field_out",
+                "type": "object",
+                "optional": true,
+                "outputPath": "$.data.custom_fields"
+            },
+            {
+                "name": "label_id_output",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.label_ids[*]"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_deleted"
+            },
+            {
+                "name": "origin",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.origin"
+            },
+            {
+                "name": "origin_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.origin_id"
+            },
+            {
+                "name": "channel_output",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.channel"
+            },
+            {
+                "name": "channel_id_output",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.channel_id"
+            },
+            {
+                "name": "acv",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.acv"
+            },
+            {
+                "name": "arr",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.arr"
+            },
+            {
+                "name": "mrr",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.mrr"
+            },
+            {
+                "name": "is_archived_output",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_archived"
+            },
+            {
+                "name": "archive_time_output",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.archive_time"
+            }
+        ],
+        "actionKey": "pipedrive-update-deal"
+    },
+    {
+        "schema": [
+            {
+                "name": "success",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.success"
+            },
+            {
+                "name": "organization_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "organization_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.name"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.add_time"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_deleted"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.owner_id"
+            },
+            {
+                "name": "visible_to",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.visible_to"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.update_time"
+            },
+            {
+                "name": "address_full",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.value"
+            },
+            {
+                "name": "address_country",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.country"
+            },
+            {
+                "name": "address_locality",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.locality"
+            },
+            {
+                "name": "address_postal_code",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.postal_code"
+            },
+            {
+                "name": "address_admin_area_level_1",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.admin_area_level_1"
+            },
+            {
+                "name": "address_admin_area_level_2",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.admin_area_level_2"
+            },
+            {
+                "name": "address_route",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.route"
+            },
+            {
+                "name": "address_street_number",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.street_number"
+            },
+            {
+                "name": "address_sublocality",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.sublocality"
+            },
+            {
+                "name": "address_subpremise",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.subpremise"
+            },
+            {
+                "name": "formatted_address",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.address.formatted_address"
+            },
+            {
+                "name": "annual_revenue",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.annual_revenue"
+            },
+            {
+                "name": "employee_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.employee_count"
+            },
+            {
+                "name": "industry",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.industry"
+            },
+            {
+                "name": "label_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.label_ids[*]"
+            },
+            {
+                "name": "linkedin_url",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.linkedin"
+            },
+            {
+                "name": "website",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.website"
+            }
+        ],
+        "actionKey": "pipedrive-update-organization"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "unique_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.name"
+            },
+            {
+                "name": "first_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.first_name"
+            },
+            {
+                "name": "owner_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.owner_id"
+            },
+            {
+                "name": "org_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.org_id"
+            },
+            {
+                "name": "is_deleted",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.is_deleted"
+            },
+            {
+                "name": "visible_to",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.visible_to"
+            },
+            {
+                "name": "add_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.add_time"
+            },
+            {
+                "name": "update_time",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.update_time"
+            },
+            {
+                "name": "label_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.label_ids[*]"
+            },
+            {
+                "name": "primary_email",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.emails[0].value"
+            },
+            {
+                "name": "primary_mobile_number",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.phones[0].value"
+            }
+        ],
+        "actionKey": "pipedrive-update-person"
+    },
+    {
+        "schema": [
+            {
+                "name": "results",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.data"
+            },
+            {
+                "name": "id",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data[0].id"
+            },
+            {
+                "name": "created",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data[0].created"
+            },
+            {
+                "name": "success",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data[0].success"
+            },
+            {
+                "name": "errors",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[0].errors"
+            }
+        ],
+        "actionKey": "salesforce-batch-upsert"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "success",
+                "type": "boolean",
+                "optional": false,
+                "outputPath": "$.data.success"
+            },
+            {
+                "name": "errors",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.errors"
+            }
+        ],
+        "actionKey": "salesforce-create-lead"
+    },
+    {
+        "schema": [
+            {
+                "name": "records",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.data.records"
+            },
+            {
+                "name": "total_size",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.totalSize"
+            },
+            {
+                "name": "done",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.done"
+            },
+            {
+                "name": "next_records_url",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.data.nextRecordsUrl"
+            }
+        ],
+        "actionKey": "salesforce-soql-query"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "success",
+                "type": "boolean",
+                "optional": false,
+                "outputPath": "$.data.success"
+            },
+            {
+                "name": "errors",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.errors"
+            }
+        ],
+        "actionKey": "salesforce-update-record"
+    },
+    {
+        "schema": [
+            {
+                "name": "id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.data.id"
+            },
+            {
+                "name": "created",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.data.created"
+            },
+            {
+                "name": "success",
+                "type": "boolean",
+                "optional": false,
+                "outputPath": "$.data.success"
+            },
+            {
+                "name": "errors",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.errors"
+            }
+        ],
+        "actionKey": "salesforce-upsert-contact"
+    },
+    {
+        "schema": [
+            {
+                "name": "lead_id",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.data[*].lead.id"
+            },
+            {
+                "name": "first_name",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.data[*].lead.first_name"
+            },
+            {
+                "name": "last_name",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.data[*].lead.last_name"
+            },
+            {
+                "name": "email",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].lead.email"
+            },
+            {
+                "name": "mobile_number",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].lead.phone_number"
+            },
+            {
+                "name": "company_name",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].lead.company_name"
+            },
+            {
+                "name": "linkedin_url",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].lead.linkedin_profile"
+            },
+            {
+                "name": "status",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].status"
+            },
+            {
+                "name": "is_unsubscribed",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].lead.is_unsubscribed"
+            },
+            {
+                "name": "location",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].lead.location"
+            },
+            {
+                "name": "website",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].lead.website"
+            },
+            {
+                "name": "campaign_lead_map_id",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].campaign_lead_map_id"
+            },
+            {
+                "name": "created_timestamp",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data[*].created_at"
+            }
+        ],
+        "actionKey": "smartlead-list-campaign-leads"
+    },
+    {
+        "schema": [
+            {
+                "name": "campaign_id",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$..[*].id"
+            },
+            {
+                "name": "user_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$..[*].user_id"
+            },
+            {
+                "name": "client_id",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$..[*].client_id"
+            },
+            {
+                "name": "created_at",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].created_at"
+            },
+            {
+                "name": "updated_at",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].updated_at"
+            },
+            {
+                "name": "status",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].status"
+            },
+            {
+                "name": "unique_name",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].name"
+            },
+            {
+                "name": "track_setting",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].track_settings"
+            },
+            {
+                "name": "scheduler_timezone",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].scheduler_cron_value.tz"
+            },
+            {
+                "name": "scheduler_day",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$..[*].scheduler_cron_value.days"
+            },
+            {
+                "name": "scheduler_start_hour",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].scheduler_cron_value.startHour"
+            },
+            {
+                "name": "scheduler_end_hour",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].scheduler_cron_value.endHour"
+            },
+            {
+                "name": "min_time_btwn_email",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$..[*].min_time_btwn_emails"
+            },
+            {
+                "name": "max_lead_per_day",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$..[*].max_leads_per_day"
+            },
+            {
+                "name": "stop_lead_setting",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].stop_lead_settings"
+            },
+            {
+                "name": "unsubscribe_text",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$..[*].unsubscribe_text"
+            }
+        ],
+        "actionKey": "smartlead-list-campaigns"
+    },
+    {
+        "schema": [
+            {
+                "name": "business_name",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.businesses[*].name"
+            },
+            {
+                "name": "phone",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.businesses[*].phone"
+            },
+            {
+                "name": "address",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.businesses[*].address"
+            },
+            {
+                "name": "website",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.businesses[*].website"
+            },
+            {
+                "name": "categories",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.businesses[*].categories[*]"
+            },
+            {
+                "name": "rating",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.businesses[*].rating"
+            }
+        ],
+        "actionKey": "texau-directory-yellowpages"
+    },
+    {
+        "schema": [
+            {
+                "name": "url",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.urls[*]"
+            },
+            {
+                "name": "email",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.emails[*]"
+            },
+            {
+                "name": "url_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.url_count"
+            },
+            {
+                "name": "email_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.email_count"
+            },
+            {
+                "name": "total_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.total_count"
+            },
+            {
+                "name": "url_string",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.urls_string"
+            },
+            {
+                "name": "email_string",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.emails_string"
+            }
+        ],
+        "actionKey": "texau-extract-urls-emails"
+    },
+    {
+        "schema": [
+            {
+                "name": "profile_url",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.profile_url"
+            },
+            {
+                "name": "name",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.name"
+            },
+            {
+                "name": "first_personal_email",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.first_personal_email",
+                "valueMustExist": true
+            },
+            {
+                "name": "personal_email",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.personal_emails"
+            },
+            {
+                "name": "message",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.message"
+            }
+        ],
+        "actionKey": "texau-find-personal-email"
+    },
+    {
+        "schema": [
+            {
+                "name": "original_link",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.original_link"
+            },
+            {
+                "name": "redirect_link",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.redirect_link"
+            },
+            {
+                "name": "redirect_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.redirect_count"
+            },
+            {
+                "name": "redirect_chain",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.redirect_chain[*]"
+            },
+            {
+                "name": "is_redirected",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.is_redirected"
+            },
+            {
+                "name": "is_resolved_successfully",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.resolved_successfully"
+            }
+        ],
+        "actionKey": "texau-find-redirect"
+    },
+    {
+        "schema": [
+            {
+                "name": "domain",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.domain"
+            },
+            {
+                "name": "sitemap_url",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.sitemap_urls[*]"
+            },
+            {
+                "name": "total_url",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.total_urls"
+            },
+            {
+                "name": "filtered_url",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.filtered_urls"
+            },
+            {
+                "name": "url",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.urls[*]"
+            }
+        ],
+        "actionKey": "texau-find-sitemap-urls"
+    },
+    {
+        "schema": [
+            {
+                "name": "job_id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.element.id"
+            },
+            {
+                "name": "job_title",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.element.title"
+            },
+            {
+                "name": "job_url",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.element.linkedinUrl"
+            },
+            {
+                "name": "job_state",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.jobState"
+            },
+            {
+                "name": "posted_date",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.postedDate"
+            },
+            {
+                "name": "description",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.descriptionText"
+            },
+            {
+                "name": "location",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.location.linkedinText"
+            },
+            {
+                "name": "country",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.location.parsed.country"
+            },
+            {
+                "name": "city",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.location.parsed.city"
+            },
+            {
+                "name": "employment_type",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.employmentType"
+            },
+            {
+                "name": "work_remote_allowed",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.element.workRemoteAllowed"
+            },
+            {
+                "name": "applicant_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.element.applicants"
+            },
+            {
+                "name": "company_name",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.element.company.name"
+            },
+            {
+                "name": "company_linkedin_url",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.company.linkedinUrl"
+            },
+            {
+                "name": "company_website",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.company.website"
+            },
+            {
+                "name": "employee_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.element.company.employeeCount"
+            },
+            {
+                "name": "follower_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.element.company.followerCount"
+            },
+            {
+                "name": "job_functions",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.element.jobFunctions"
+            },
+            {
+                "name": "industries",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.element.industries"
+            }
+        ],
+        "actionKey": "texau-linkedin-job-detail-by-id"
+    },
+    {
+        "schema": [
+            {
+                "name": "job_id",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.element.id"
+            },
+            {
+                "name": "job_title",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.element.title"
+            },
+            {
+                "name": "job_url",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.element.linkedinUrl"
+            },
+            {
+                "name": "job_state",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.jobState"
+            },
+            {
+                "name": "posted_date",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.postedDate"
+            },
+            {
+                "name": "description",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.descriptionText"
+            },
+            {
+                "name": "location",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.location.linkedinText"
+            },
+            {
+                "name": "country",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.location.parsed.country"
+            },
+            {
+                "name": "city",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.location.parsed.city"
+            },
+            {
+                "name": "employment_type",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.employmentType"
+            },
+            {
+                "name": "work_remote_allowed",
+                "type": "boolean",
+                "optional": true,
+                "outputPath": "$.element.workRemoteAllowed"
+            },
+            {
+                "name": "applicant_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.element.applicants"
+            },
+            {
+                "name": "company_name",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.element.company.name"
+            },
+            {
+                "name": "company_linkedin_url",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.company.linkedinUrl"
+            },
+            {
+                "name": "company_website",
+                "type": "string",
+                "optional": true,
+                "outputPath": "$.element.company.website"
+            },
+            {
+                "name": "employee_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.element.company.employeeCount"
+            },
+            {
+                "name": "follower_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.element.company.followerCount"
+            },
+            {
+                "name": "job_functions",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.element.jobFunctions"
+            },
+            {
+                "name": "industries",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.element.industries"
+            }
+        ],
+        "actionKey": "texau-linkedin-job-detail-by-url"
+    },
+    {
+        "schema": [
+            {
+                "name": "original_name",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.original_name"
+            },
+            {
+                "name": "normalized_name",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.normalized_name"
+            },
+            {
+                "name": "removed_suffix",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.removed_suffixes[*]"
+            },
+            {
+                "name": "is_case_normalized",
+                "type": "boolean",
+                "optional": false,
+                "outputPath": "$.case_normalized"
+            },
+            {
+                "name": "is_change_applied",
+                "type": "boolean",
+                "optional": false,
+                "outputPath": "$.changes_applied"
+            }
+        ],
+        "actionKey": "texau-normalize-company"
+    },
+    {
+        "schema": [
+            {
+                "name": "original_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.original_count"
+            },
+            {
+                "name": "deduplicated_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.deduplicated_count"
+            },
+            {
+                "name": "deduped_list",
+                "type": "array",
+                "optional": false,
+                "outputPath": "$.deduped_list[*]"
+            },
+            {
+                "name": "deduped_string",
+                "type": "string",
+                "optional": false,
+                "outputPath": "$.deduped_string"
+            }
+        ],
+        "actionKey": "texau-normalize-list"
+    },
+    {
+        "schema": [
+            {
+                "name": "video_id",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.video_id"
+            },
+            {
+                "name": "title",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.title"
+            },
+            {
+                "name": "description",
+                "type": "text",
+                "optional": false,
+                "outputPath": "$.data.description"
+            },
+            {
+                "name": "channel",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.channel"
+            },
+            {
+                "name": "channel_id",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.channel_id"
+            },
+            {
+                "name": "view_count",
+                "type": "number",
+                "optional": false,
+                "outputPath": "$.data.view_count"
+            },
+            {
+                "name": "like_count",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.like_count"
+            },
+            {
+                "name": "duration",
+                "type": "number",
+                "optional": true,
+                "outputPath": "$.data.duration"
+            },
+            {
+                "name": "upload_date",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.upload_date"
+            },
+            {
+                "name": "tag",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.tags[*]"
+            },
+            {
+                "name": "category",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.categories[*]"
+            },
+            {
+                "name": "thumbnail_url",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.thumbnails[*].url"
+            },
+            {
+                "name": "caption",
+                "type": "text",
+                "optional": true,
+                "outputPath": "$.data.captions"
+            },
+            {
+                "name": "chapter",
+                "type": "array",
+                "optional": true,
+                "outputPath": "$.data.chapters[*]"
+            }
+        ],
+        "actionKey": "texau-youtube-video-details"
+    }
+]

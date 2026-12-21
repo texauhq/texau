@@ -1,0 +1,3176 @@
+{
+ "_comment": "Run plan cases shared by the backend (services/backend/services/run_plan_fixture_test.go: planRun, payload, stamp, credits) and the workflow service (processor/run_plan_fixture_test.go: the columns the engine plans). payload is written by the backend test and engine by the workflow test with UPDATE_RUN_PLAN_FIXTURE=1; each test then checks its half against the other.",
+ "cases": [
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": true,
+    "runs_nothing": false
+   },
+   "name": "plain/table/a1",
+   "payload": {
+    "column_id": null,
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "table"
+  },
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": true,
+    "runs_nothing": false
+   },
+   "name": "plain/row/a1",
+   "payload": {
+    "column_id": null,
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "row"
+  },
+  {
+   "column_ids": [
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/s0",
+   "payload": {
+    "column_id": "s0",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/s0/downstream",
+   "payload": {
+    "column_id": "s0",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/cell/s0",
+   "payload": {
+    "column_id": "s0",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/a1",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/a1/downstream",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/cell/a1",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "b2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/b2",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/b2/downstream",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/cell/b2",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "c3"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "c3"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/c3",
+   "payload": {
+    "column_id": "c3",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "c3"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "c3"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/c3/downstream",
+   "payload": {
+    "column_id": "c3",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "c3"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "c3"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/cell/c3",
+   "payload": {
+    "column_id": "c3",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "d4"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "d4"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/d4",
+   "payload": {
+    "column_id": "d4",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "d4"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "d4"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/d4/downstream",
+   "payload": {
+    "column_id": "d4",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "d4"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "d4"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/cell/d4",
+   "payload": {
+    "column_id": "d4",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "a1",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1",
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/a1+s0",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": [
+     "a1",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b2",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2",
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/b2+s0",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": [
+     "b2",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "c3",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "c3",
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/c3+s0",
+   "payload": {
+    "column_id": "c3",
+    "column_ids": [
+     "c3",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "d4",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "d4",
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/d4+s0",
+   "payload": {
+    "column_id": "d4",
+    "column_ids": [
+     "d4",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b2",
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1",
+     "b2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/b2+a1",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": [
+     "b2",
+     "a1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "c3",
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1",
+     "c3"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/c3+a1",
+   "payload": {
+    "column_id": "c3",
+    "column_ids": [
+     "c3",
+     "a1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "d4",
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1",
+     "d4"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/d4+a1",
+   "payload": {
+    "column_id": "d4",
+    "column_ids": [
+     "d4",
+     "a1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "c3",
+    "b2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2",
+     "c3"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/c3+b2",
+   "payload": {
+    "column_id": "c3",
+    "column_ids": [
+     "c3",
+     "b2"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "d4",
+    "b2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2",
+     "d4"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/d4+b2",
+   "payload": {
+    "column_id": "d4",
+    "column_ids": [
+     "d4",
+     "b2"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "d4",
+    "c3"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "c3",
+     "d4"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/d4+c3",
+   "payload": {
+    "column_id": "d4",
+    "column_ids": [
+     "d4",
+     "c3"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a1",
+    "b2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/column/a1+b2/downstream",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "plain",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b2",
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "plain/cell/b2+a1",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "plain",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "p1"
+   ],
+   "engine": {
+    "all": true,
+    "runs_nothing": false
+   },
+   "name": "waterfall/table/p1",
+   "payload": {
+    "column_id": null,
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "table"
+  },
+  {
+   "column_ids": [
+    "p1"
+   ],
+   "engine": {
+    "all": true,
+    "runs_nothing": false
+   },
+   "name": "waterfall/row/p1",
+   "payload": {
+    "column_id": null,
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "row"
+  },
+  {
+   "column_ids": [
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/s0",
+   "payload": {
+    "column_id": "s0",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/s0/downstream",
+   "payload": {
+    "column_id": "s0",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/s0",
+   "payload": {
+    "column_id": "s0",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p1",
+   "payload": {
+    "column_id": "p1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p1/downstream",
+   "payload": {
+    "column_id": "p1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/p1",
+   "payload": {
+    "column_id": "p1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p2",
+   "payload": {
+    "column_id": "p2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p2/downstream",
+   "payload": {
+    "column_id": "p2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/p2",
+   "payload": {
+    "column_id": "p2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "wp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/wp",
+   "payload": {
+    "column_id": "wp",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "wp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/wp/downstream",
+   "payload": {
+    "column_id": "wp",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "wp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/wp",
+   "payload": {
+    "column_id": "wp",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "ch"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ch"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/ch",
+   "payload": {
+    "column_id": "ch",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "ch"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ch"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/ch/downstream",
+   "payload": {
+    "column_id": "ch",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "ch"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ch"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/ch",
+   "payload": {
+    "column_id": "ch",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "a5"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/a5",
+   "payload": {
+    "column_id": "a5",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a5"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/a5/downstream",
+   "payload": {
+    "column_id": "a5",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a5"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/a5",
+   "payload": {
+    "column_id": "a5",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "b6"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/b6",
+   "payload": {
+    "column_id": "b6",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b6"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/b6/downstream",
+   "payload": {
+    "column_id": "b6",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b6"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/b6",
+   "payload": {
+    "column_id": "b6",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "h7"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/h7",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "h7"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/h7/downstream",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "h7"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/h7",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "q8"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8/downstream",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/q8",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "p1",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "s0",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p1+s0",
+   "payload": {
+    "column_id": "p1",
+    "column_ids": [
+     "p1",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p2",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p2",
+     "s0",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p2+s0",
+   "payload": {
+    "column_id": "p2",
+    "column_ids": [
+     "p2",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "wp",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "p2",
+     "s0",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/wp+s0",
+   "payload": {
+    "column_id": "wp",
+    "column_ids": [
+     "wp",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "ch",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ch",
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/ch+s0",
+   "payload": {
+    "column_id": "ch",
+    "column_ids": [
+     "ch",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a5",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5",
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/a5+s0",
+   "payload": {
+    "column_id": "a5",
+    "column_ids": [
+     "a5",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b6",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6",
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/b6+s0",
+   "payload": {
+    "column_id": "b6",
+    "column_ids": [
+     "b6",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "h7",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "q8",
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/h7+s0",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": [
+     "h7",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8",
+    "s0"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "q8",
+     "s0"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8+s0",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": [
+     "q8",
+     "s0"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p2",
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p2+p1",
+   "payload": {
+    "column_id": "p2",
+    "column_ids": [
+     "p2",
+     "p1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "wp",
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/wp+p1",
+   "payload": {
+    "column_id": "wp",
+    "column_ids": [
+     "wp",
+     "p1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "ch",
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ch",
+     "p1",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/ch+p1",
+   "payload": {
+    "column_id": "ch",
+    "column_ids": [
+     "ch",
+     "p1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a5",
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5",
+     "p1",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/a5+p1",
+   "payload": {
+    "column_id": "a5",
+    "column_ids": [
+     "a5",
+     "p1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b6",
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6",
+     "p1",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/b6+p1",
+   "payload": {
+    "column_id": "b6",
+    "column_ids": [
+     "b6",
+     "p1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "h7",
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "p1",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/h7+p1",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": [
+     "h7",
+     "p1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8",
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "p1",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8+p1",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": [
+     "q8",
+     "p1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "wp",
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/wp+p2",
+   "payload": {
+    "column_id": "wp",
+    "column_ids": [
+     "wp",
+     "p2"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "ch",
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ch",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/ch+p2",
+   "payload": {
+    "column_id": "ch",
+    "column_ids": [
+     "ch",
+     "p2"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a5",
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/a5+p2",
+   "payload": {
+    "column_id": "a5",
+    "column_ids": [
+     "a5",
+     "p2"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b6",
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/b6+p2",
+   "payload": {
+    "column_id": "b6",
+    "column_ids": [
+     "b6",
+     "p2"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "h7",
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "p2",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/h7+p2",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": [
+     "h7",
+     "p2"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8",
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "p2",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8+p2",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": [
+     "q8",
+     "p2"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "ch",
+    "wp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ch",
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/ch+wp",
+   "payload": {
+    "column_id": "ch",
+    "column_ids": [
+     "ch",
+     "wp"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a5",
+    "wp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5",
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/a5+wp",
+   "payload": {
+    "column_id": "a5",
+    "column_ids": [
+     "a5",
+     "wp"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b6",
+    "wp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6",
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/b6+wp",
+   "payload": {
+    "column_id": "b6",
+    "column_ids": [
+     "b6",
+     "wp"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "h7",
+    "wp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "p1",
+     "p2",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/h7+wp",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": [
+     "h7",
+     "wp"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8",
+    "wp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "p1",
+     "p2",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8+wp",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": [
+     "q8",
+     "wp"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a5",
+    "ch"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5",
+     "ch"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/a5+ch",
+   "payload": {
+    "column_id": "a5",
+    "column_ids": [
+     "a5",
+     "ch"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b6",
+    "ch"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6",
+     "ch"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/b6+ch",
+   "payload": {
+    "column_id": "b6",
+    "column_ids": [
+     "b6",
+     "ch"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "h7",
+    "ch"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ch",
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/h7+ch",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": [
+     "h7",
+     "ch"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8",
+    "ch"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ch",
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8+ch",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": [
+     "q8",
+     "ch"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b6",
+    "a5"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5",
+     "b6"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/b6+a5",
+   "payload": {
+    "column_id": "b6",
+    "column_ids": [
+     "b6",
+     "a5"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "h7",
+    "a5"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5",
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/h7+a5",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": [
+     "h7",
+     "a5"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8",
+    "a5"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5",
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8+a5",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": [
+     "q8",
+     "a5"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "h7",
+    "b6"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6",
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/h7+b6",
+   "payload": {
+    "column_id": "h7",
+    "column_ids": [
+     "h7",
+     "b6"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8",
+    "b6"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6",
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8+b6",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": [
+     "q8",
+     "b6"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "q8",
+    "h7"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "q8"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/q8+h7",
+   "payload": {
+    "column_id": "q8",
+    "column_ids": [
+     "q8",
+     "h7"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p1",
+    "p2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p1+p2/downstream",
+   "payload": {
+    "column_id": "p1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p2",
+    "p1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/cell/p2+p1",
+   "payload": {
+    "column_id": "p2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "ds"
+   ],
+   "engine": {
+    "all": true,
+    "runs_nothing": false
+   },
+   "name": "datasource/table/ds",
+   "payload": {
+    "column_id": null,
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "table"
+  },
+  {
+   "column_ids": [
+    "ds"
+   ],
+   "engine": {
+    "all": true,
+    "runs_nothing": false
+   },
+   "name": "datasource/row/ds",
+   "payload": {
+    "column_id": null,
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "row"
+  },
+  {
+   "column_ids": [
+    "ds"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ds"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/column/ds",
+   "payload": {
+    "column_id": "ds",
+    "column_ids": null,
+    "has_rows": false,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "ds"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ds"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/column/ds/downstream",
+   "payload": {
+    "column_id": "ds",
+    "column_ids": null,
+    "has_rows": false,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "datasource",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "ds"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "ds"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/cell/ds",
+   "payload": {
+    "column_id": "ds",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "dp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "dp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/column/dp",
+   "payload": {
+    "column_id": "dp",
+    "column_ids": null,
+    "has_rows": false,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "dp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "dp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/column/dp/downstream",
+   "payload": {
+    "column_id": "dp",
+    "column_ids": null,
+    "has_rows": false,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "datasource",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "dp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "dp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/cell/dp",
+   "payload": {
+    "column_id": "dp",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/column/a1",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/column/a1/downstream",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "datasource",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/cell/a1",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "b2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/column/b2",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/column/b2/downstream",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "datasource",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/cell/b2",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "b2",
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1",
+     "b2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "datasource/column/b2+a1",
+   "payload": {
+    "column_id": "b2",
+    "column_ids": [
+     "b2",
+     "a1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "datasource",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p2",
+    "p1",
+    "wp"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "p1",
+     "p2",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p2+p1+wp",
+   "payload": {
+    "column_id": "p2",
+    "column_ids": [
+     "p2",
+     "p1",
+     "wp"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p1",
+    "p2",
+    "wp",
+    "ch",
+    "a5",
+    "b6",
+    "h7",
+    "q8"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a5",
+     "b6",
+     "ch",
+     "h7",
+     "p1",
+     "p2",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p1+p2+wp+ch+a5+b6+h7+q8",
+   "payload": {
+    "column_id": "p1",
+    "column_ids": [
+     "p1",
+     "p2",
+     "wp",
+     "ch",
+     "a5",
+     "b6",
+     "h7",
+     "q8"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "wp",
+    "h7"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "p1",
+     "p2",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/wp+h7",
+   "payload": {
+    "column_id": "wp",
+    "column_ids": [
+     "wp",
+     "h7"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p2",
+    "b6",
+    "q8",
+    "h7"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b6",
+     "h7",
+     "p2",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p2+b6+q8+h7",
+   "payload": {
+    "column_id": "p2",
+    "column_ids": [
+     "p2",
+     "b6",
+     "q8",
+     "h7"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "p1",
+    "q8"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "h7",
+     "p1",
+     "q8",
+     "wp"
+    ],
+    "runs_nothing": false
+   },
+   "name": "waterfall/column/p1+q8",
+   "payload": {
+    "column_id": "p1",
+    "column_ids": [
+     "p1",
+     "q8"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "waterfall",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "ties/column/a1",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "ties",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "b1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "b1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "ties/column/b1/downstream",
+   "payload": {
+    "column_id": "b1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "ties",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "ties/cell/a1",
+   "payload": {
+    "column_id": "a1",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "ties",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "d2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "d2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "ties/cell/d2",
+   "payload": {
+    "column_id": "d2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "ties",
+   "target": "cell"
+  },
+  {
+   "column_ids": [
+    "b1",
+    "a1"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "a1",
+     "b1"
+    ],
+    "runs_nothing": false
+   },
+   "name": "ties/column/b1+a1",
+   "payload": {
+    "column_id": "b1",
+    "column_ids": [
+     "b1",
+     "a1"
+    ],
+    "has_rows": true,
+    "run_downstream": false
+   },
+   "run_downstream": false,
+   "table": "ties",
+   "target": "column"
+  },
+  {
+   "column_ids": [
+    "c2"
+   ],
+   "engine": {
+    "all": false,
+    "columns": [
+     "c2"
+    ],
+    "runs_nothing": false
+   },
+   "name": "ties/column/c2/downstream",
+   "payload": {
+    "column_id": "c2",
+    "column_ids": null,
+    "has_rows": true,
+    "run_downstream": true
+   },
+   "run_downstream": true,
+   "table": "ties",
+   "target": "column"
+  }
+ ],
+ "tables": {
+  "datasource": [
+   {
+    "auto_trigger": true,
+    "id": "ds",
+    "order": 0,
+    "type": "datasource"
+   },
+   {
+    "id": "dp",
+    "order": 1,
+    "type": "datasource"
+   },
+   {
+    "auto_trigger": true,
+    "id": "a1",
+    "order": 2,
+    "type": "derived"
+   },
+   {
+    "id": "b2",
+    "order": 3,
+    "type": "derived"
+   }
+  ],
+  "plain": [
+   {
+    "id": "s0",
+    "order": 0,
+    "type": "static"
+   },
+   {
+    "auto_trigger": true,
+    "id": "a1",
+    "order": 1,
+    "type": "derived"
+   },
+   {
+    "id": "b2",
+    "order": 2,
+    "type": "derived"
+   },
+   {
+    "auto_trigger": true,
+    "id": "c3",
+    "order": 3,
+    "type": "derived"
+   },
+   {
+    "id": "d4",
+    "order": 4,
+    "type": "derived"
+   }
+  ],
+  "ties": [
+   {
+    "id": "s0",
+    "order": 0,
+    "type": "static"
+   },
+   {
+    "auto_trigger": true,
+    "id": "a1",
+    "order": 1,
+    "type": "derived"
+   },
+   {
+    "id": "b1",
+    "order": 1,
+    "type": "derived"
+   },
+   {
+    "id": "c2",
+    "order": 2,
+    "type": "derived"
+   },
+   {
+    "auto_trigger": true,
+    "id": "d2",
+    "order": 2,
+    "type": "derived"
+   }
+  ],
+  "waterfall": [
+   {
+    "id": "s0",
+    "order": 0,
+    "type": "static"
+   },
+   {
+    "group": "g",
+    "id": "p1",
+    "order": 1,
+    "parent": "wp",
+    "type": "derived"
+   },
+   {
+    "group": "g",
+    "id": "p2",
+    "order": 2,
+    "parent": "wp",
+    "type": "derived"
+   },
+   {
+    "group": "g",
+    "id": "wp",
+    "order": 3,
+    "type": "derived"
+   },
+   {
+    "id": "ch",
+    "order": 4,
+    "parent": "wp",
+    "type": "derived"
+   },
+   {
+    "auto_trigger": true,
+    "id": "a5",
+    "order": 5,
+    "type": "derived"
+   },
+   {
+    "id": "b6",
+    "order": 6,
+    "type": "derived"
+   },
+   {
+    "auto_trigger": true,
+    "group": "h",
+    "id": "h7",
+    "order": 7,
+    "type": "derived"
+   },
+   {
+    "group": "h",
+    "id": "q8",
+    "order": 8,
+    "parent": "h7",
+    "type": "derived"
+   }
+  ]
+ }
+}

@@ -1,0 +1,370 @@
+# TexAu: full self-hosted stack (web app, backend, workflow and infra).
+#
+#   make up
+#
+# which is the same as:
+#
+#   sh scripts/init-env.sh  # copies .env.example to .env if absent and fills secrets
+#   docker compose up -d --build --wait
+#
+# App:      http://localhost:${FRONTEND_PORT:-3000}
+# Backend:  http://localhost:${BACKEND_PORT:-8080}/api/v1
+# RabbitMQ: http://localhost:${RABBITMQ_UI_PORT:-15672}
+# MinIO:    http://localhost:${MINIO_CONSOLE_PORT:-9001}
+
+name: texau
+
+x-db-env: &db-env
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: ${POSTGRES_DB:-texaudb}
+  DB_USER: ${POSTGRES_USER:-texau}
+  DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+  DB_SSL_MODE: disable
+
+x-runtime-env: &runtime-env
+  EDITION: ${EDITION:-oss}
+  APP_ENV: ${APP_ENV:-production}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+  RABBITMQ_URL: amqp://${RABBITMQ_USER:-texau}:${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in .env}@rabbitmq:5672/
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:?set ENCRYPTION_KEY (exactly 32 characters) in .env}
+  ENCRYPTION_KEY_PREVIOUS: ${ENCRYPTION_KEY_PREVIOUS:-}
+  # System organization/workspace seeded by db/seeds/0001_system_organization.sql
+  SYSTEM_ORGANIZATION_ID: 00000000-0000-4000-8000-000000000001
+  SYSTEM_WORKSPACE_ID: 00000000-0000-4000-8000-000000000002
+  # Empty = edition default (oss: credentials in Postgres, billing off).
+  CREDENTIAL_STORE: ${CREDENTIAL_STORE:-}
+  POSTHOG_DISABLED: "true"
+  # Composio-backed integrations (Salesforce, Google Docs). Optional; both services read these.
+  COMPOSIO_API_KEY: ${COMPOSIO_API_KEY:-}
+  COMPOSIO_BASE_URL: ${COMPOSIO_BASE_URL:-}
+  COMPOSIO_MONTHLY_WORKSPACE_CAP: ${COMPOSIO_MONTHLY_WORKSPACE_CAP:-}
+  COMPOSIO_MANAGED_AUTH_ALLOWED: ${COMPOSIO_MANAGED_AUTH_ALLOWED:-}
+  COMPOSIO_SALESFORCE_AUTH_CONFIG_ID: ${COMPOSIO_SALESFORCE_AUTH_CONFIG_ID:-}
+  COMPOSIO_GOOGLE_DOCS_AUTH_CONFIG_ID: ${COMPOSIO_GOOGLE_DOCS_AUTH_CONFIG_ID:-}
+  # Non-production QA HTTP mock redirect (refused at startup if APP_ENV=production|prod).
+  QA_MOCK_PROVIDER_URL: ${QA_MOCK_PROVIDER_URL:-}
+  QA_MOCK_SKIP_HOSTS: ${QA_MOCK_SKIP_HOSTS:-}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-texaudb}
+      POSTGRES_USER: ${POSTGRES_USER:-texau}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Applies db/migrations and db/seeds (scripts/db/migrate.sh), then exits.
+  # That script also reads MIGRATE_MARK_APPLIED (not set here). Seed rebuild and
+  # schema diff are separate scripts; they read SOURCE_DATABASE_URL and SCHEMA_REFERENCE.
+  # See db/README.md.
+  #
+  # Every app image is tagged with the release it was built from:
+  #   ghcr.io/${TEXAU_IMAGE_OWNER:-texauhq}/texau-<name>:${TEXAU_VERSION:-dev}
+  # `make up` builds them locally and tags them `dev`. With TEXAU_VERSION=0.2.0 set,
+  # `docker compose pull` fetches the published 0.2.0 images and
+  # `docker compose up -d --no-build` runs them. BACKEND_IMAGE, WORKFLOW_IMAGE,
+  # FRONTEND_IMAGE and MIGRATE_IMAGE override a whole image reference.
+  migrate:
+    build:
+      context: .
+      dockerfile: db/Dockerfile
+      args:
+        VERSION: ${TEXAU_VERSION:-dev}
+    image: ${MIGRATE_IMAGE:-ghcr.io/${TEXAU_IMAGE_OWNER:-texauhq}/texau-migrate:${TEXAU_VERSION:-dev}}
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-texau}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-texaudb}?sslmode=disable
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}", "--appendonly", "yes"]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" --no-auth-warning ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+
+  # Note: Workflow workers defer AMQP Ack until job completion. RabbitMQ 3.13 defaults to
+  # consumer_timeout = 1800000 (30m); for local/prod runs >30m, raise or disable
+  # consumer_timeout in rabbitmq.conf to prevent mid-run channel closure and redelivery.
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-texau}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in .env}
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
+    ports:
+      - "127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+
+  # S3-compatible object storage for CSV imports/exports. Upstream MinIO no longer publishes
+  # community images; pgsty/minio is a community-maintained build of the same server.
+  # Any S3-compatible store works (set S3_ENDPOINT on the backend).
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-texau}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:?set S3_SECRET_ACCESS_KEY (8+ characters) in .env}
+    volumes:
+      - minio:/data
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${MINIO_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Creates the bucket, then exits.
+  minio-init:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-texau}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY}
+      S3_BUCKET: ${S3_BUCKET:-texau}
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -e
+        mc alias set local http://minio:9000 "$$S3_ACCESS_KEY_ID" "$$S3_SECRET_ACCESS_KEY"
+        mc mb --ignore-existing "local/$$S3_BUCKET"
+
+  backend:
+    build:
+      context: .
+      dockerfile: services/backend/Dockerfile
+      args:
+        VERSION: ${TEXAU_VERSION:-dev}
+        COMMIT: ${TEXAU_COMMIT:-}
+    image: ${BACKEND_IMAGE:-ghcr.io/${TEXAU_IMAGE_OWNER:-texauhq}/texau-backend:${TEXAU_VERSION:-dev}}
+    stop_grace_period: 75s
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      <<: [*db-env, *runtime-env]
+      SERVER_PORT: "8080"
+      GRPC_PORT: "5050"
+      # The workflow container reaches gRPC over the compose network, so it binds the private
+      # address and every call must carry GRPC_SHARED_SECRET.
+      GRPC_BIND_HOST: private
+      GRPC_SHARED_SECRET: ${GRPC_SHARED_SECRET:?set GRPC_SHARED_SECRET (32+ random characters) in .env}
+      BACKEND_URL: ${BACKEND_URL:-http://localhost:8080}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      APP_URL: ${FRONTEND_URL:-http://localhost:3000}
+      WORKFLOW_SERVICE_URL: ${WORKFLOW_SERVICE_URL:-http://workflow:8080}
+      CORS_ENABLED: "true"
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (32+ random characters) in .env}
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-true}
+      # Only the frontend container may set X-Forwarded-For. The published port is
+      # reached via the docker proxy (the subnet gateway), which is not in this list,
+      # so a client cannot rotate XFF to skip the per-IP login limit.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.30.20.10}
+      # Personal access tokens and texau-mcp (docs/public/self-hosting.md#agent-access).
+      AGENT_ACCESS_ENABLED: ${AGENT_ACCESS_ENABLED:-true}
+      AGENT_PERSONAL_TOKENS_ALLOW_HTTP: ${AGENT_PERSONAL_TOKENS_ALLOW_HTTP:-false}
+      # Object storage (MinIO).
+      AWS_REGION: ${S3_REGION:-us-east-1}
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-texau}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY}
+      AWS_S3_BUCKET: ${S3_BUCKET:-texau}
+      S3_ENDPOINT: http://minio:9000
+      S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:9000}
+      S3_FORCE_PATH_STYLE: "true"
+      CELL_HISTORY_RETENTION_DAYS: ${CELL_HISTORY_RETENTION_DAYS:-90}
+      # AI providers used by AI columns (optional)
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PERPLEXITY_API_KEY: ${PERPLEXITY_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      LOCAL_AI_BASE_URL: ${LOCAL_AI_BASE_URL:-}
+      LOCAL_AI_MODEL: ${LOCAL_AI_MODEL:-}
+      LOCAL_AI_API_KEY: ${LOCAL_AI_API_KEY:-}
+      # CRM OAuth apps (optional, see docs)
+      HUBSPOT_CLIENT_ID: ${HUBSPOT_CLIENT_ID:-}
+      HUBSPOT_CLIENT_SECRET: ${HUBSPOT_CLIENT_SECRET:-}
+      HUBSPOT_REDIRECT_URI: ${HUBSPOT_REDIRECT_URI:-}
+      PIPEDRIVE_CLIENT_ID: ${PIPEDRIVE_CLIENT_ID:-}
+      PIPEDRIVE_CLIENT_SECRET: ${PIPEDRIVE_CLIENT_SECRET:-}
+      GOHIGHLEVEL_CLIENT_ID: ${GOHIGHLEVEL_CLIENT_ID:-}
+      GOHIGHLEVEL_CLIENT_SECRET: ${GOHIGHLEVEL_CLIENT_SECRET:-}
+      INTERCOM_CLIENT_ID: ${INTERCOM_CLIENT_ID:-}
+      INTERCOM_CLIENT_SECRET: ${INTERCOM_CLIENT_SECRET:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      SLACK_CLIENT_ID: ${SLACK_CLIENT_ID:-}
+      SLACK_CLIENT_SECRET: ${SLACK_CLIENT_SECRET:-}
+      ZOHO_CRM_CLIENT_ID: ${ZOHO_CRM_CLIENT_ID:-}
+      ZOHO_CRM_CLIENT_SECRET: ${ZOHO_CRM_CLIENT_SECRET:-}
+      # Email. none disables outbound mail; smtp uses SMTP_*; resend uses RESEND_*.
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-none}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_TLS: ${SMTP_TLS:-starttls}
+      # Clerk vars are only used when AUTH_PROVIDER=clerk.
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY:-}
+      CLERK_ISSUER: ${CLERK_ISSUER:-}
+      CLERK_WEBHOOK_SECRET: ${CLERK_WEBHOOK_SECRET:-}
+      WEBHOOK_HMAC_SECRET: ${WEBHOOK_HMAC_SECRET:-}
+      WEBHOOK_CONSUMER_WORKERS: ${WEBHOOK_CONSUMER_WORKERS:-16}
+      WEBHOOK_WORKSPACE_MAX_INFLIGHT: ${WEBHOOK_WORKSPACE_MAX_INFLIGHT:-4}
+      WEBHOOK_RUN_BATCH_WINDOW_MS: ${WEBHOOK_RUN_BATCH_WINDOW_MS:-1500}
+      WEBHOOK_RUN_BATCH_MAX_ROWS: ${WEBHOOK_RUN_BATCH_MAX_ROWS:-500}
+      QDRANT_URL: ""
+      # Daily check of the GitHub Releases API for a newer version (docs/public/telemetry.md).
+      UPDATE_CHECK_ENABLED: ${UPDATE_CHECK_ENABLED:-true}
+      UPDATE_CHECK_REPO: ${UPDATE_CHECK_REPO-texauhq/texau}
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${BACKEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/v1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  workflow:
+    build:
+      context: .
+      dockerfile: services/workflow/Dockerfile
+      args:
+        VERSION: ${TEXAU_VERSION:-dev}
+        COMMIT: ${TEXAU_COMMIT:-}
+    image: ${WORKFLOW_IMAGE:-ghcr.io/${TEXAU_IMAGE_OWNER:-texauhq}/texau-workflow:${TEXAU_VERSION:-dev}}
+    stop_grace_period: 75s
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      backend:
+        condition: service_healthy
+    environment:
+      <<: [*db-env, *runtime-env]
+      SERVER_PORT: "8080"
+      BACKEND_GRPC_ADDRESS: backend:5050
+      GRPC_SHARED_SECRET: ${GRPC_SHARED_SECRET:?set GRPC_SHARED_SECRET (32+ random characters) in .env}
+      RABBITMQ_QUEUE: ${RABBITMQ_QUEUE:-table.run.queue}
+      WORKER_POOL_SIZE: ${WORKER_POOL_SIZE:-10}
+      ROW_WORKER_POOL_SIZE: ${ROW_WORKER_POOL_SIZE:-5}
+      DISPATCHER_MAX_PENDING: ${DISPATCHER_MAX_PENDING:-5000}
+      WEBHOOK_BASE_URL: ${BACKEND_URL:-http://localhost:8080}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      WEBHOOK_HMAC_SECRET: ${WEBHOOK_HMAC_SECRET:-}
+      RATE_LIMIT_WORKSPACE_FAIR_SHARE_PCT: ${RATE_LIMIT_WORKSPACE_FAIR_SHARE_PCT:-20}
+      RATE_LIMIT_MAX_WAIT_PER_JOB_SEC: ${RATE_LIMIT_MAX_WAIT_PER_JOB_SEC:-0}
+      COMPOSIO_PLATFORM_RATE_LIMIT_PER_MINUTE: ${COMPOSIO_PLATFORM_RATE_LIMIT_PER_MINUTE:-0}
+      WORKFLOW_WORKSPACE_CONCURRENCY_LIMIT: '{"self_host_plan":10}'
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # Web app (web/). The image is built once with placeholder URLs; its
+  # entrypoint fills in TEXAU_APP_URL, TEXAU_API_URL and TEXAU_STORAGE_URL when
+  # the container starts, so changing FRONTEND_URL, BACKEND_URL or
+  # S3_PUBLIC_ENDPOINT needs no rebuild (`make up` recreates the container).
+  # SUPPORT_EMAIL and DOCS_URL are still built in.
+  frontend:
+    build:
+      context: ./web
+      dockerfile: apps/app/Dockerfile
+      args:
+        NEXT_PUBLIC_TEXAU_EDITION: ${EDITION:-oss}
+        NEXT_PUBLIC_SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
+        NEXT_PUBLIC_DOCS_URL: ${DOCS_URL:-}
+        VERSION: ${TEXAU_VERSION:-dev}
+    image: ${FRONTEND_IMAGE:-ghcr.io/${TEXAU_IMAGE_OWNER:-texauhq}/texau-frontend:${TEXAU_VERSION:-dev}}
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      backend:
+        condition: service_healthy
+    environment:
+      TEXAU_APP_URL: ${FRONTEND_URL:-http://localhost:3000}
+      TEXAU_API_URL: ${BACKEND_URL:-http://localhost:8080}
+      TEXAU_STORAGE_URL: ${S3_PUBLIC_ENDPOINT:-http://localhost:9000}
+      # The Next server calls the backend over the compose network. Must end in
+      # /api/v1, like NEXT_PUBLIC_API_URL: the app appends /auth/..., /config.
+      TEXAU_API_INTERNAL_URL: http://backend:8080/api/v1
+      # 1 only when a reverse proxy in front of Next overwrites X-Forwarded-For.
+      TEXAU_TRUSTED_PROXY: ${TEXAU_TRUSTED_PROXY:-}
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${FRONTEND_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    networks:
+      default:
+        ipv4_address: 172.30.20.10
+
+volumes:
+  postgres:
+  redis:
+  rabbitmq:
+  minio:
+
+# Fixed subnet so TRUSTED_PROXIES can name the frontend and not the docker-proxy gateway.
+# ip_range keeps automatic addresses in .128-.255, so no container takes the fixed .10 (frontend) or .11 first.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.20.0/24
+          ip_range: 172.30.20.128/25
+

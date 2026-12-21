@@ -1,0 +1,1 @@
+export { authProxy } from './middleware';

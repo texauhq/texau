@@ -1,0 +1,169 @@
+/**
+ * Unified AG Grid styling for all Settings pages.
+ *
+ * This file provides consistent styling for AG Grid instances across:
+ * - Integrations
+ * - Members
+ * - Webhooks
+ * - Schedules
+ * - Prompts
+ *
+ * Usage: Add class "settings-grid" (along with "ag-texau-theme") to your AgGridReact wrapper div.
+ *
+ * Example:
+ *   <div className="settings-grid ag-texau-theme h-fit w-full">
+ *     <AgGridReact ... />
+ *   </div>
+ */
+
+/* =============================================================================
+   Base Grid Container
+   ============================================================================= */
+
+.settings-grid {
+  overflow: hidden;
+  background: var(--background);
+  width: 100%;
+}
+
+/* Ensure grid fills container width (flex columns expand) */
+.settings-grid .ag-root-wrapper,
+.settings-grid .ag-body-viewport,
+.settings-grid .ag-center-cols-viewport {
+  width: 100% !important;
+}
+
+/* Remove any extra space after the last column */
+.settings-grid .ag-center-cols-container {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.settings-grid .ag-row {
+  width: 100% !important;
+}
+
+/* =============================================================================
+   Header Styling
+   ============================================================================= */
+
+.settings-grid.ag-texau-theme .ag-header {
+  border-bottom: 1px solid var(--border) !important;
+  background-color: var(--muted) !important;
+}
+
+.settings-grid.ag-texau-theme .ag-header-cell {
+  padding: 14px 16px !important;
+  border-right: 1px solid var(--border) !important;
+  min-height: 48px;
+}
+
+.settings-grid.ag-texau-theme .ag-header-cell:first-child {
+  border-left: 1px solid var(--border) !important;
+}
+
+.settings-grid.ag-texau-theme .ag-header-cell:last-child {
+  border-right: 1px solid var(--border) !important;
+}
+
+/* Header cell content alignment */
+.settings-grid.ag-texau-theme .ag-header-cell-label {
+  padding: 0;
+}
+
+.settings-grid.ag-texau-theme .ag-header-cell-comp-wrapper {
+  width: 100%;
+}
+
+/* =============================================================================
+   Body Cell Styling
+   ============================================================================= */
+
+/* Body cells: consistent padding and borders */
+.settings-grid.ag-texau-theme .ag-cell {
+  padding: 14px 16px !important;
+  border-right: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
+  min-height: 56px;
+}
+
+.settings-grid.ag-texau-theme .ag-cell:first-child {
+  border-left: 1px solid var(--border) !important;
+}
+
+.settings-grid.ag-texau-theme .ag-cell:last-child {
+  border-right: 1px solid var(--border) !important;
+}
+
+/* =============================================================================
+   Row Styling
+   ============================================================================= */
+
+/* Rows: bottom border (cell already has it; row adds consistency for last row) */
+.settings-grid.ag-texau-theme .ag-row {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.settings-grid.ag-texau-theme .ag-row:last-child .ag-cell {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* Top border on first row cells */
+.settings-grid.ag-texau-theme .ag-row-first .ag-cell {
+  border-top: none;
+}
+
+/* =============================================================================
+   Cell Content Alignment
+   ============================================================================= */
+
+/* Cell content: ensure full height for vertical centering */
+.settings-grid.ag-texau-theme .ag-cell-wrapper {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* =============================================================================
+   Action Buttons
+   ============================================================================= */
+
+/* Action buttons: comfortable padding */
+.settings-grid .ag-cell button {
+  min-height: 32px;
+}
+
+/* =============================================================================
+   Badge Components (for type, status, role, category tags)
+   ============================================================================= */
+
+/* Generic badge styling */
+.settings-grid__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 120%;
+}
+
+/* Category badges styling (for integrations) */
+.settings-grid .settings-grid__category-tags {
+  gap: 8px;
+  flex-wrap: nowrap !important;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* =============================================================================
+   Auto Height Fix
+   ============================================================================= */
+
+/* Fix for AG Grid autoHeight mode - prevents phantom row space */
+.ag-layout-auto-height, .ag-layout-print {
+    .ag-center-cols-container, .ag-center-cols-viewport {
+        min-height: 0px;
+    }
+}

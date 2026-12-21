@@ -1,0 +1,65 @@
+#!/bin/bash
+# First boot only (cloud-init). Installs Docker, mounts the data volume and
+# installs the deploy script. The deploy itself runs over SSM
+# (scripts/ssm-deploy.sh -> /usr/local/bin/texau-deploy).
+# Log: /var/log/texau-bootstrap.log
+set -euxo pipefail
+exec > >(tee -a /var/log/texau-bootstrap.log) 2>&1
+
+# Swap: two Go image builds run in parallel.
+if [ ! -f /swapfile ]; then
+  dd if=/dev/zero of=/swapfile bs=1M count=4096
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
+# Data volume. Formatted only when empty, so a replaced instance keeps the data.
+DEV=/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_${volume_serial}
+for _ in $(seq 1 120); do
+  [ -e "$DEV" ] && break
+  sleep 5
+done
+[ -e "$DEV" ]
+blkid "$DEV" >/dev/null || mkfs.xfs "$DEV"
+UUID=$(blkid -s UUID -o value "$DEV")
+mkdir -p /data
+grep -q "$UUID" /etc/fstab || echo "UUID=$UUID /data xfs defaults,nofail 0 2" >> /etc/fstab
+mountpoint -q /data || mount /data
+
+# Docker, with its data root on the data volume.
+dnf install -y docker
+mkdir -p /usr/local/lib/docker/cli-plugins
+curl -fsSL -o /usr/local/lib/docker/cli-plugins/docker-compose \
+  "https://github.com/docker/compose/releases/download/${compose_version}/docker-compose-linux-x86_64"
+curl -fsSL -o /usr/local/lib/docker/cli-plugins/docker-buildx \
+  "https://github.com/docker/buildx/releases/download/${buildx_version}/buildx-${buildx_version}.linux-amd64"
+chmod 755 /usr/local/lib/docker/cli-plugins/docker-compose /usr/local/lib/docker/cli-plugins/docker-buildx
+
+mkdir -p /etc/docker /etc/systemd/system/docker.service.d
+cat > /etc/docker/daemon.json <<'JSON'
+{
+  "data-root": "/data/docker",
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "20m", "max-file": "5" }
+}
+JSON
+printf '[Unit]\nRequiresMountsFor=/data\n' > /etc/systemd/system/docker.service.d/data.conf
+systemctl daemon-reload
+systemctl enable --now docker
+docker compose version
+docker buildx version
+
+# Deploy script and its config.
+mkdir -p /etc/texau /opt/texau
+cat > /etc/texau/deploy.conf <<'CONF'
+BUCKET=${bucket}
+REGION=${region}
+SOURCE_KEY=${source_key}
+ENV_KEY=${env_key}
+CONF
+echo '${deploy_script_b64}' | base64 -d > /usr/local/bin/texau-deploy
+chmod 755 /usr/local/bin/texau-deploy
+
+echo "bootstrap done"

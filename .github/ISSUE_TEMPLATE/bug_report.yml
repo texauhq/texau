@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in self-hosted TexAu does not work as documented.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste API keys, passwords, tokens or customer data. Remove them from logs and screenshots first.
+        For a security problem, do not open an issue. Follow SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: TexAu version
+      description: The release tag you run, or the `version` value from `GET /api/v1/config`.
+      placeholder: v0.3.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you run TexAu
+      options:
+        - docker compose (make up)
+        - make dev (services on the host)
+        - Single EC2 (infra/terraform/single-ec2)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, including the exact error text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create a table from the ... template
+        2. Run the ... column
+        3. See the error
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant lines from `make logs s=backend` or `make logs s=workflow`, with secrets removed.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser and Docker version, if they matter.

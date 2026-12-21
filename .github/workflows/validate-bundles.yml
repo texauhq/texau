@@ -1,0 +1,56 @@
+# Validates all community integration bundles and runs the adversarial security
+# regression suite on PRs touching community/bundles or the bundle validator.
+name: Validate Community Bundles
+
+on:
+  pull_request:
+    branches: [main, "v3/**"]
+    paths:
+      - "community/bundles/**"
+      - "services/backend/pkg/bundlevalidator/**"
+      - "services/backend/cmd/texau-mcp/**"
+      - ".github/workflows/validate-bundles.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-bundles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: services/backend/go.mod
+          cache: false
+
+      - name: Run adversarial bundle security suite
+        working-directory: services/backend
+        run: go test -count=1 -race ./pkg/bundlevalidator/... -run TestAdversarial -v
+
+      - name: Validate community bundles
+        working-directory: services/backend
+        run: |
+          set -euo pipefail
+          mapfile -t bundles < <(find ../../community/bundles -type f -name '*.json' | sort)
+          if [ ${#bundles[@]} -eq 0 ]; then
+            echo "No community bundle JSON files found under community/bundles/."
+            exit 0
+          fi
+          failed=0
+          for f in "${bundles[@]}"; do
+            echo "==> Validating ${f}"
+            if ! go run ./cmd/texau-mcp bundle validate "${f}"; then
+              echo "FAILED: ${f}" >&2
+              failed=1
+            fi
+          done
+          exit "${failed}"
+
+      - name: Secret scan on community bundles
+        run: sh scripts/check-no-embedded-secrets.sh community/bundles

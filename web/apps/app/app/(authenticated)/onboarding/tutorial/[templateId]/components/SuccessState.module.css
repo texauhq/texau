@@ -1,0 +1,32 @@
+/* Keyframes and animation classes - no dangerouslySetInnerHTML */
+@keyframes celebrate {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  75% {
+    transform: scale(1.1) rotate(5deg);
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animateCelebrate {
+  animation: celebrate 0.6s ease-in-out;
+}
+
+.animateSlideUpFade {
+  animation: slideUpFade 0.5s ease-out forwards;
+}

@@ -1,0 +1,20 @@
+{
+  "version": "dev",
+  "edition": "oss",
+  "auth": { "provider": "local" },
+  "billingEnabled": false,
+  "copilotEnabled": false,
+  "aiProviders": [],
+  "richApiRequired": true,
+  "emailEnabled": false,
+  "allowSignup": true,
+  "agentAccessEnabled": false,
+  "integrations": { "hubspot": false, "pipedrive": false, "gohighlevel": false },
+  "services": {
+    "storage": false,
+    "email": false,
+    "analytics": false,
+    "featureFlags": false,
+    "tracing": false
+  }
+}

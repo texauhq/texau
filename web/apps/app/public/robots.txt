@@ -1,0 +1,21 @@
+# TexAu App Robots.txt
+# This file controls search engine crawling behavior
+
+# Block all crawlers from authenticated app routes
+User-agent: *
+Disallow: /dashboard
+Disallow: /tables
+Disallow: /globalTemplates
+Disallow: /copilot
+Disallow: /settings
+Disallow: /schedulers
+Disallow: /onboarding
+Disallow: /api/
+
+# Allow access to public pages
+Allow: /
+Allow: /sign-in
+Allow: /sign-up
+
+# Sitemap location (if applicable)
+# Sitemap: https://app.texau.com/sitemap.xml

@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # GitHub Actions used by .github/workflows. One grouped PR a month.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    open-pull-requests-limit: 2
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Web app (pnpm workspace in web/). Minor and patch updates in one PR, majors one by one.
+  - package-ecosystem: "npm"
+    directory: "/web"
+    open-pull-requests-limit: 3
+    schedule:
+      interval: "monthly"
+    groups:
+      web-minor-patch:
+        update-types: ["minor", "patch"]

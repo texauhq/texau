@@ -1,0 +1,28 @@
+graph TD
+    Trigger["Trigger Source<br/>Table Run API · Asynq Schedule · Inbound Webhook"]
+    Backpressure["Webhook Ingest & Backpressure<br/>Max 35k Inflight · Per-Endpoint RPS · HMAC/Schema"]
+    Batcher["Webhook Consumer & Run Batcher<br/>16 Workers · Per-WS Cap · 1.5s Batch Window"]
+    MQ["RabbitMQ Exchange: texau.events<br/>Routing Key: table.execution"]
+    Dispatcher["Workflow JobDispatcher<br/>Weighted Fair Queue · Per-WS Concurrency Cap"]
+    DAG["DAG & Row Orchestrator<br/>Column Dependencies · Run Conditions · Row Pool"]
+    Engines["5 Column Engines<br/>Static · Datasource · Processor · Derived · Output"]
+    Waterfall["Waterfall Executor<br/>Sequential Providers · Stop on First Success"]
+    RateLimit["Redis Lua Rate Limiter & Caps<br/>Multi-Bucket · Fair-Share · Composio Cap"]
+    Cache["Enrichment Cache<br/>L1 Redis (1h) -> L2 Postgres (30d)"]
+    DBWrite[("PostgreSQL Write<br/>CellData · JobQueue · Usage")]
+    Fanout["RabbitMQ Fanout: texau.table.data<br/>All Backend Replicas -> SSE Clients"]
+
+    Trigger -->|"POST /webhooks/:id"| Backpressure
+    Backpressure --> Batcher
+    Batcher -->|"POST /tables/:id/run"| MQ
+    Trigger -->|"Direct / Scheduled Run"| MQ
+    MQ --> Dispatcher
+    Dispatcher --> DAG
+    DAG --> Engines
+    Engines -->|"Waterfall Group"| Waterfall
+    Engines --> RateLimit
+    Waterfall --> RateLimit
+    RateLimit --> Cache
+    Cache -->|"Cache Miss -> HTTP / AI / Composio"| DBWrite
+    Cache -->|"Cache Hit"| DBWrite
+    DBWrite --> Fanout

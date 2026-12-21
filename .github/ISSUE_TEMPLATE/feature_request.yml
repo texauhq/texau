@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a change or a new feature for self-hosted TexAu.
+labels: [enhancement, triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you are trying to do, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What you would like TexAu to do.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you tried
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Can you open a pull request for it?
+      options:
+        - "Yes"
+        - "Maybe, with guidance"
+        - "No"

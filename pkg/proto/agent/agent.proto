@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package texau.agent.v1;
+
+option go_package = "github.com/texauhq/texau-v3-workflows/pkg/proto/agent";
+
+service AgentService {
+  // Server-side streaming RPC for processing a query and returning incremental tokens
+  rpc ProcessQuery(QueryRequest) returns (stream QueryResponse);
+
+  // Persist onboarding question/answer pairs as long-lived facts in Mem0 so future
+  // Copilot turns can recall them. Idempotent on the agent side (Mem0 dedupes).
+  rpc AddOnboardingMemory(AddOnboardingMemoryRequest) returns (AddOnboardingMemoryResponse);
+}
+
+message QueryRequest {
+  string query = 1;
+  string workspace_id = 2;
+  string organization_id = 3;
+  string user_id = 4;
+  string chat_id = 5;
+  string csv_context = 6; // JSON: {file_id, columns, sample_rows, column_recommendations}
+  // Structured webhook configuration form response.
+  // form_type: "incoming_webhook_config" | "outgoing_webhook_config"
+  // form_response: key→value map of form fields (e.g. sample_payload, auth_type, etc.)
+  string form_type = 7;
+  map<string, string> form_response = 8;
+  // Discovery answers from the onboarding questionnaire. Only read by the
+  // agent when start_demo_chat=true; otherwise advisory context.
+  OnboardingAnswers onboarding_answers = 9;
+  // Kickoff turn of the onboarding-demo chat. Agent bypasses snapshot/history
+  // load and routes straight to the recommender; query may be empty.
+  bool start_demo_chat = 10;
+  // Set on every turn of the onboarding-demo chat (card-pick, form-submit, etc.),
+  // not just the kickoff. Tells the agent the turn belongs to the demo flow so it
+  // stays on the demo rails. start_demo_chat marks only the first turn.
+  bool demo_chat = 11;
+}
+
+// Canonical questionnaire answers. Agent scores by exact string match against
+// the values listed in the Go/FE onboarding spec; role is advisory only.
+message OnboardingAnswers {
+  string team = 1;
+  string role = 2;
+  string team_size = 3;
+  string primary_need = 4;
+  string data_on_hand = 5;
+}
+
+message QueryResponse {
+  string token = 1;
+  bool is_final = 2;
+  bool is_error = 3;
+  string node_name = 4;
+  // "text", "status", "node_structure", "preview", "validation_error",
+  // "final", "question", "plan_proposal", "inline_plan_proposal",
+  // "recommendation_set"
+  string response_type = 5;
+  // JSON string for structured data payloads
+  string payload = 6;
+}
+
+// A single onboarding question/answer pair to store as a Mem0 fact.
+message OnboardingQA {
+  string question = 1;
+  string answer = 2;
+}
+
+message AddOnboardingMemoryRequest {
+  string workspace_id = 1;
+  string user_id = 2;
+  // Source tag persisted in Mem0 metadata, e.g. "onboarding".
+  string source = 3;
+  repeated OnboardingQA qa_pairs = 4;
+}
+
+message AddOnboardingMemoryResponse {
+  bool success = 1;
+  // Number of pairs accepted by Mem0 after dedupe/extraction. May be 0 even on success.
+  int32 accepted = 2;
+  string error = 3;
+}

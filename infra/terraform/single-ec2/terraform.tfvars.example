@@ -1,0 +1,39 @@
+# cp terraform.tfvars.example terraform.tfvars   (terraform.tfvars is gitignored)
+
+aws_region     = "us-east-1"
+aws_profile    = ""             # empty = default credential chain
+aws_account_id = ""             # set it to refuse any other account
+
+name          = "texau"
+instance_type = "t3.large"
+# subnet_id   = "subnet-..."    # empty = a default-VPC subnet
+
+# Required. Who can reach the API (443) and MinIO links (9443): your office or
+# VPN range. Terraform has no default on purpose. ["0.0.0.0/0"] opens the
+# instance to the whole internet; use it only if that is what you want.
+# domain      = "api.example.com"  # empty = <ip-with-dashes>.sslip.io
+allowed_cidrs = ["203.0.113.4/32"] # replace with your own range
+
+# What to deploy: any branch, tag or commit of this repo. Only committed code.
+git_ref = "HEAD"
+
+# Web app. compose (default): built and run on the instance at https://app.<domain>.
+# external: hosted elsewhere (for example Vercel) at frontend_url.
+frontend_mode = "compose"
+# app_domain  = "app.texau.example.com"            # compose only; empty = app.<domain>
+# frontend_url = "https://your-frontend.example.com" # external only; CORS allows only this origin
+allow_signup = true
+
+openai_api_key     = ""
+anthropic_api_key  = ""
+gemini_api_key     = ""
+perplexity_api_key = ""
+
+# Anything else from .env.example, for example email:
+# extra_env = {
+#   EMAIL_PROVIDER = "smtp"
+#   SMTP_HOST      = "smtp.example.com"
+#   SMTP_FROM      = "noreply@example.com"   # bare address, no display name
+#   SMTP_USERNAME  = "..."
+#   SMTP_PASSWORD  = "..."
+# }

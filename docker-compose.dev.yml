@@ -1,0 +1,13 @@
+# Used by `make dev` (scripts/dev.sh) on top of docker-compose.yml.
+#
+# make dev runs only the infra containers from this file pair. The backend,
+# workflow and web app run on the host, so they need Redis and RabbitMQ on
+# loopback. Postgres (5432) and MinIO (9000) are already published by
+# docker-compose.yml.
+services:
+  redis:
+    ports:
+      - "127.0.0.1:${DEV_REDIS_PORT:-6379}:6379"
+  rabbitmq:
+    ports:
+      - "127.0.0.1:${DEV_RABBITMQ_PORT:-5672}:5672"

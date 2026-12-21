@@ -1,0 +1,1 @@
+export { LEGACY_PRICING as FREE_PRICING, LEGACY_PRICING as PRO_PRICING } from '@/lib/money';

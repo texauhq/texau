@@ -1,0 +1,29 @@
+graph LR
+    Browser["Browser Client<br/>React 19 · AG Grid 34 · Slate"]
+    NextApp["Next.js 16 App (:3000)<br/>App Router · RTK Query · SSE"]
+    Backend["Backend Service (:8080 / :5050)<br/>Go · Gin · Uber FX · gRPC"]
+    Scheduler["Asynq Scheduler & Worker<br/>Cron Runs · TTL · Cleanup"]
+    RabbitMQ[("RabbitMQ 3.13<br/>texau.events · texau.table.data")]
+    Workflow["Workflow Engine (:8082)<br/>Go · Fair Queue · 5 Column Engines"]
+    Postgres[("PostgreSQL 17 + pgvector<br/>49+ Tables · L2 Cache")]
+    Redis[("Redis 7.4 + 16 Lua Scripts<br/>Quotas · Rate Limits · L1 Cache")]
+    Storage[("S3 / MinIO<br/>CSV Imports · Exports")]
+    External["External Providers & AI<br/>OpenAI · Anthropic · Gemini · Composio · CRMs"]
+
+    Browser -->|"HTTPS / REST / SSE"| NextApp
+    NextApp -->|"REST + Bearer JWT + X-Workspace-Id"| Backend
+    Backend -.->|"SSE Fanout (rows, jobs, notifs)"| NextApp
+    Backend -->|"Publish table.execution / jobs"| RabbitMQ
+    Backend -->|"Schedule cron jobs"| Scheduler
+    Scheduler -->|"Trigger scheduled runs"| Backend
+    RabbitMQ -->|"Consume table.run.queue"| Workflow
+    Workflow -->|"Publish texau.table.data"| RabbitMQ
+    RabbitMQ -->|"TableDataConsumer -> SSE"| Backend
+    Workflow -->|"gRPC (:5050) Milestones"| Backend
+    Backend --> Postgres
+    Backend --> Redis
+    Backend --> Storage
+    Workflow --> Postgres
+    Workflow --> Redis
+    Workflow -->|"HTTP / OAuth2 / Composio"| External
+    External -.->|"Inbound Webhooks (/webhooks/:id)"| Backend

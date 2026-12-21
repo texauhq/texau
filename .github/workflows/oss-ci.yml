@@ -1,0 +1,267 @@
+# CI for the open-source edition. Does not replace the ECR deploy workflows.
+name: Open-source CI
+
+on:
+  pull_request:
+    branches: [main, "v3/**"]
+  push:
+    branches: [main]
+    tags: ["v[0-9]*"]
+
+permissions:
+  contents: read
+
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [pkg/clients, services/backend, services/workflow]
+    defaults:
+      run:
+        working-directory: ${{ matrix.module }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          # Two commits, so "Lint needed?" can diff the pull request's merge commit against its base.
+          fetch-depth: 2
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: ${{ matrix.module }}/go.mod
+          cache: false
+
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "gofmt -l . is not empty:"
+            printf '%s\n' "$unformatted"
+            exit 1
+          fi
+
+      - name: vet
+        run: go vet ./...
+
+      - name: test
+        run: go test ./... -coverprofile=coverage.out -covermode=atomic
+
+      # Floors moved here from backend-main.yml (2%) and workflow-main.yml (20%).
+      - name: Check test coverage
+        env:
+          THRESHOLD: ${{ matrix.module == 'services/workflow' && '20' || matrix.module == 'services/backend' && '2' || '0' }}
+        run: |
+          COVERAGE=$(go tool cover -func=coverage.out | grep total | awk '{print $3}' | sed 's/%//')
+          echo "Total test coverage: ${COVERAGE}% (floor ${THRESHOLD}%)"
+          if awk -v c="$COVERAGE" -v t="$THRESHOLD" 'BEGIN { exit !(c + 0 < t + 0) }'; then
+            echo "Error: Test coverage ${COVERAGE}% is below the threshold of ${THRESHOLD}%"
+            exit 1
+          fi
+
+      # Lint is the slowest step of this job. A pull request that changes nothing this module
+      # is built from skips it. Pushes always lint, and so does any doubt (git diff failing).
+      - name: Lint needed?
+        id: lint
+        if: matrix.module != 'pkg/clients'
+        working-directory: ${{ github.workspace }}
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          skip=false
+          # --no-renames: a file moved out of the module must still list its old path.
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && files=$(git diff --name-only --no-renames HEAD^1 HEAD); then
+            printf '%s\n' "$files" | grep -qE "^($MODULE/|pkg/|\.golangci\.|\.github/workflows/oss-ci\.yml$)" || skip=true
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
+      - name: golangci-lint
+        if: matrix.module != 'pkg/clients' && steps.lint.outputs.skip != 'true'
+        uses: golangci/golangci-lint-action@55c2c1448f86e01eaae002a5a3a9624417608d84 # v6
+        with:
+          version: latest
+          # The prebuilt binary is built with go1.24 and refuses go.mod files that target 1.26;
+          # goinstall builds it with the Go of this job.
+          install-mode: goinstall
+          # Backend lint has taken 293-300s on hosted runners; 5m left no margin.
+          args: --timeout=15m --out-format=colored-line-number
+          working-directory: ${{ matrix.module }}
+
+      - name: Build check
+        if: matrix.module != 'pkg/clients'
+        run: go build -o /tmp/service .
+
+      # Shell script tests; run once, not per Go module.
+      - name: Release script tests
+        if: matrix.module == 'pkg/clients'
+        working-directory: ${{ github.workspace }}
+        run: bash scripts/tests/changelog-section.test.sh
+
+      - name: Upgrade script tests
+        if: matrix.module == 'pkg/clients'
+        working-directory: ${{ github.workspace }}
+        run: bash scripts/tests/upgrade.test.sh
+
+      - name: Restore script tests
+        if: matrix.module == 'pkg/clients'
+        working-directory: ${{ github.workspace }}
+        run: bash scripts/tests/restore.test.sh
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Secret scan
+        run: sh scripts/check-no-embedded-secrets.sh
+
+      - name: No workflow triggers that expose secrets to forks
+        run: sh scripts/check-workflows.sh
+
+      # init-env.sh copies .env.example to .env when .env is absent. Do not cp first.
+      - name: Prepare env
+        run: sh scripts/init-env.sh
+
+      - name: Validate compose
+        run: |
+          docker compose config --quiet
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml config --quiet
+
+  migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable
+      # Credstore DB tests skip unless this is a postgres URL. This job is the one with Postgres.
+      CREDSTORE_TEST_DSN: postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install psql
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Apply migrations twice
+        run: |
+          sh scripts/db/migrate.sh
+          second=$(sh scripts/db/migrate.sh 2>&1)
+          printf '%s\n' "$second"
+          if [ "$second" != "migrate: up to date" ]; then
+            echo "second migrate run must print only 'up to date'" >&2
+            exit 1
+          fi
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'SELECT "planKey" FROM "WorkspaceEntitlement" LIMIT 0'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'SELECT "acceptanceTokenHash" FROM "WorkspaceInvite" LIMIT 0'
+
+      - name: Public seeds pass the seed assertions
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -f scripts/db/seed-assertions.sql
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: pkg/clients/go.mod
+          cache: false
+
+      - name: Credstore DB tests
+        working-directory: pkg/clients
+        run: go test ./credstore/
+
+      - name: Repository tests against Postgres
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable
+        run: |
+          (cd services/backend && go test -count=1 ./data/...)
+          (cd services/workflow && go test -count=1 ./data/...)
+
+  # Builds the archives on push to main and on tags to check the packaging. It has read-only
+  # permissions and no secrets, and uploads nothing; the release job publishes.
+  mcp-dist:
+    name: texau-mcp release build
+    # Push to main and tags only (push triggers are main and tags).
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: services/backend/go.mod
+          cache: false
+
+      - name: Build texau-mcp archives
+        run: |
+          set -eu
+          make dist-mcp VERSION=dev
+          (cd dist && sha256sum --strict -c texau-mcp_dev_checksums.txt)
+          tar -xzf dist/texau-mcp_dev_linux_amd64.tar.gz -C "$RUNNER_TEMP"
+          test "$("$RUNNER_TEMP/texau-mcp_dev_linux_amd64/texau-mcp" version)" = "texau-mcp dev"
+
+  first-run:
+    name: first run
+    # PRs into main and pushes only, not PRs into v3/** branches.
+    if: github.event_name == 'push' || github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    env:
+      TEXAU_NONINTERACTIVE: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+
+      # make up is scripts/up.sh: init-env, then docker compose up -d --wait,
+      # which waits until every service healthcheck passes.
+      - name: Start the stack and wait for health
+        run: make -C "${OSS_ROOT:-.}" up
+
+      - name: Sign up, read config, and open the web app
+        run: |
+          set -eu
+          signup=$(mktemp)
+          code=$(curl -sS -o "$signup" -w '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            -d '{"email":"first@example.com","password":"correct horse","name":"Ada Lovelace"}' \
+            http://127.0.0.1:8080/api/v1/auth/signup)
+          if [ "$code" != "200" ]; then
+            echo "signup returned HTTP $code" >&2
+            cat "$signup" >&2
+            exit 1
+          fi
+          grep -q '"token"' "$signup"
+          curl -fsS http://127.0.0.1:8080/api/v1/config | grep -q '"edition"'
+          curl -fsS -o /dev/null http://127.0.0.1:3000/
+          rm -f "$signup"
+
+      - name: Stop the stack
+        if: always()
+        run: make -C "${OSS_ROOT:-.}" down
+

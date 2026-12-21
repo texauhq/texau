@@ -1,0 +1,584 @@
+[
+  {
+    "key": "city",
+    "displayName": "City",
+    "aliases": [
+      "CITY",
+      "City",
+      "cities",
+      "metro",
+      "metropolitan",
+      "municipality",
+      "town"
+    ]
+  },
+  {
+    "key": "companyDescription",
+    "displayName": "Company Description",
+    "aliases": [
+      "COMPANY-DESCRIPTION",
+      "COMPANY_DESCRIPTION",
+      "Company Description",
+      "about",
+      "aboutCompany",
+      "about_company",
+      "company description",
+      "company-description",
+      "companyInfo",
+      "companyOverview",
+      "company_description",
+      "company_info",
+      "company_overview",
+      "description"
+    ]
+  },
+  {
+    "key": "companyDomain",
+    "displayName": "Company Domain",
+    "aliases": [
+      "COMPANY-DOMAIN",
+      "COMPANY_DOMAIN",
+      "Company Domain",
+      "company domain",
+      "company-domain",
+      "companyWebsite",
+      "company_domain",
+      "company_website",
+      "domain",
+      "domainName",
+      "domain_name",
+      "websiteDomain",
+      "website_domain"
+    ]
+  },
+  {
+    "key": "companyLinkedinUrl",
+    "displayName": "Company Linkedin Url",
+    "aliases": [
+      "COMPANY-LINKEDIN-URL",
+      "COMPANY_LINKEDIN_URL",
+      "Company LinkedIn URL",
+      "Company Linkedin Url",
+      "company linkedin url",
+      "company-linkedin-url",
+      "companyLinkedin",
+      "companyLinkedinProfile",
+      "company_linkedin",
+      "company_linkedin_profile",
+      "company_linkedin_url",
+      "linkedinCompany",
+      "linkedin_company"
+    ]
+  },
+  {
+    "key": "companyName",
+    "displayName": "Company Name",
+    "aliases": [
+      "COMPANY-NAME",
+      "COMPANY_NAME",
+      "Company Name",
+      "businessName",
+      "business_name",
+      "company",
+      "company name",
+      "company-name",
+      "company_name",
+      "firm",
+      "firmName",
+      "firm_name",
+      "org",
+      "organization",
+      "organizationName",
+      "organization_name"
+    ]
+  },
+  {
+    "key": "companyTagline",
+    "displayName": "Company Tagline",
+    "aliases": [
+      "COMPANY-TAGLINE",
+      "COMPANY_TAGLINE",
+      "Company Tagline",
+      "company tagline",
+      "company-tagline",
+      "companySlogan",
+      "company_slogan",
+      "company_tagline",
+      "motto",
+      "slogan",
+      "tagline"
+    ]
+  },
+  {
+    "key": "country",
+    "displayName": "Country",
+    "aliases": [
+      "COUNTRY",
+      "Country",
+      "countries",
+      "nation",
+      "nationality"
+    ]
+  },
+  {
+    "key": "crunchbaseUrl",
+    "displayName": "Crunchbase Url",
+    "aliases": [
+      "CRUNCHBASE-URL",
+      "CRUNCHBASE_URL",
+      "Crunchbase URL",
+      "Crunchbase Url",
+      "crunchbase",
+      "crunchbase url",
+      "crunchbase-url",
+      "crunchbaseLink",
+      "crunchbaseProfile",
+      "crunchbase_link",
+      "crunchbase_profile",
+      "crunchbase_url"
+    ]
+  },
+  {
+    "key": "currency",
+    "displayName": "Currency",
+    "aliases": [
+      "CURRENCY",
+      "Currency",
+      "amount",
+      "charge",
+      "cost",
+      "dollar",
+      "dollars",
+      "eur",
+      "fee",
+      "gbp",
+      "income",
+      "money",
+      "payment",
+      "price",
+      "revenue",
+      "usd",
+      "value"
+    ]
+  },
+  {
+    "key": "date",
+    "displayName": "Date",
+    "aliases": [
+      "DATE",
+      "Date",
+      "created",
+      "created_at",
+      "dateTime",
+      "date_time",
+      "datetime",
+      "time",
+      "timestamp",
+      "updated",
+      "updated_at",
+      "when"
+    ]
+  },
+  {
+    "key": "department",
+    "displayName": "Department",
+    "aliases": [
+      "DEPARTMENT",
+      "Department",
+      "dept",
+      "division",
+      "group",
+      "orgUnit",
+      "org_unit",
+      "organizationUnit",
+      "organization_unit",
+      "section",
+      "team",
+      "unit"
+    ]
+  },
+  {
+    "key": "email",
+    "displayName": "Email",
+    "aliases": [
+      "EMAIL",
+      "Email",
+      "e-mail",
+      "e_mail",
+      "emailAddr",
+      "emailAddress",
+      "email_addr",
+      "email_address",
+      "mail",
+      "mailAddress",
+      "mail_address"
+    ]
+  },
+  {
+    "key": "employeeCount",
+    "displayName": "Employee Count",
+    "aliases": [
+      "EMPLOYEE-COUNT",
+      "EMPLOYEE_COUNT",
+      "Employee Count",
+      "employee count",
+      "employee-count",
+      "employeeNumber",
+      "employee_count",
+      "employee_number",
+      "employees",
+      "headcount",
+      "numEmployees",
+      "num_employees",
+      "staffCount",
+      "staff_count"
+    ]
+  },
+  {
+    "key": "employeeRange",
+    "displayName": "Employee Range",
+    "aliases": [
+      "EMPLOYEE-RANGE",
+      "EMPLOYEE_RANGE",
+      "Employee Range",
+      "companySize",
+      "company_size",
+      "employee range",
+      "employee-range",
+      "employeeSize",
+      "employee_range",
+      "employee_size",
+      "headcountRange",
+      "headcount_range",
+      "size"
+    ]
+  },
+  {
+    "key": "employmentStatus",
+    "displayName": "Employment Status",
+    "aliases": [
+      "EMPLOYMENT-STATUS",
+      "EMPLOYMENT_STATUS",
+      "Employment Status",
+      "empStatus",
+      "emp_status",
+      "employment status",
+      "employment-status",
+      "employmentType",
+      "employment_status",
+      "employment_type",
+      "status",
+      "workStatus",
+      "work_status"
+    ]
+  },
+  {
+    "key": "firstName",
+    "displayName": "First Name",
+    "aliases": [
+      "FIRST-NAME",
+      "FIRST_NAME",
+      "First Name",
+      "Given Name",
+      "first name",
+      "first-name",
+      "first_name",
+      "firstname",
+      "fname",
+      "forename",
+      "given name",
+      "given-name",
+      "given_name"
+    ]
+  },
+  {
+    "key": "fullName",
+    "displayName": "Full Name",
+    "aliases": [
+      "Complete Name",
+      "FULL-NAME",
+      "FULL_NAME",
+      "Full Name",
+      "complete name",
+      "complete-name",
+      "complete_name",
+      "full name",
+      "full-name",
+      "full_name",
+      "fullname",
+      "name"
+    ]
+  },
+  {
+    "key": "id",
+    "displayName": "Id",
+    "aliases": [
+      "ID",
+      "Id",
+      "identifier",
+      "key",
+      "primaryKey",
+      "primary_key",
+      "uid",
+      "uniqueId",
+      "unique_id"
+    ]
+  },
+  {
+    "key": "jobTitle",
+    "displayName": "Job Title",
+    "aliases": [
+      "JOB-TITLE",
+      "JOB_TITLE",
+      "Job Title",
+      "job title",
+      "job-title",
+      "jobPosition",
+      "jobRole",
+      "job_position",
+      "job_role",
+      "job_title",
+      "occupation",
+      "position",
+      "positionTitle",
+      "position_title",
+      "role",
+      "title"
+    ]
+  },
+  {
+    "key": "lastName",
+    "displayName": "Last Name",
+    "aliases": [
+      "Family Name",
+      "LAST-NAME",
+      "LAST_NAME",
+      "Last Name",
+      "family name",
+      "family-name",
+      "family_name",
+      "last name",
+      "last-name",
+      "last_name",
+      "lastname",
+      "lname",
+      "surname"
+    ]
+  },
+  {
+    "key": "linkedinProfileUrl",
+    "displayName": "Linkedin Profile Url",
+    "aliases": [
+      "LINKEDIN-PROFILE-URL",
+      "LINKEDIN_PROFILE_URL",
+      "LinkedIn URL",
+      "Linkedin Profile Url",
+      "linkedin",
+      "linkedin profile url",
+      "linkedin url",
+      "linkedin-profile-url",
+      "linkedin-url",
+      "linkedinLink",
+      "linkedinPage",
+      "linkedinProfile",
+      "linkedin_link",
+      "linkedin_page",
+      "linkedin_profile",
+      "linkedin_profile_url",
+      "linkedin_url"
+    ]
+  },
+  {
+    "key": "namePrefix",
+    "displayName": "Name Prefix",
+    "aliases": [
+      "NAME-PREFIX",
+      "NAME_PREFIX",
+      "Name Prefix",
+      "honorific",
+      "name prefix",
+      "name-prefix",
+      "name_prefix",
+      "prefix",
+      "salutation",
+      "title"
+    ]
+  },
+  {
+    "key": "nameSuffix",
+    "displayName": "Name Suffix",
+    "aliases": [
+      "NAME-SUFFIX",
+      "NAME_SUFFIX",
+      "Name Suffix",
+      "generation",
+      "name suffix",
+      "name-suffix",
+      "name_suffix",
+      "suffix"
+    ]
+  },
+  {
+    "key": "number",
+    "displayName": "Number",
+    "aliases": [
+      "NUMBER",
+      "Number",
+      "amount",
+      "int",
+      "integer",
+      "num",
+      "numeric",
+      "quantity",
+      "value"
+    ]
+  },
+  {
+    "key": "phone",
+    "displayName": "Phone",
+    "aliases": [
+      "PHONE",
+      "Phone",
+      "cell",
+      "cellPhone",
+      "cell_phone",
+      "contactNumber",
+      "contact_number",
+      "mobile",
+      "phoneNumber",
+      "phone_num",
+      "phone_number",
+      "tel",
+      "telephone"
+    ]
+  },
+  {
+    "key": "postalCode",
+    "displayName": "Postal Code",
+    "aliases": [
+      "POSTAL-CODE",
+      "POSTAL_CODE",
+      "Postal Code",
+      "postCode",
+      "post_code",
+      "postal code",
+      "postal-code",
+      "postal_code",
+      "postcode",
+      "zip",
+      "zipCode",
+      "zip_code",
+      "zipcode"
+    ]
+  },
+  {
+    "key": "seniorityLevel",
+    "displayName": "Seniority Level",
+    "aliases": [
+      "SENIORITY-LEVEL",
+      "SENIORITY_LEVEL",
+      "Seniority Level",
+      "experienceLevel",
+      "experience_level",
+      "level",
+      "seniorLevel",
+      "senior_level",
+      "seniority",
+      "seniority level",
+      "seniority-level",
+      "seniority_level"
+    ]
+  },
+  {
+    "key": "stockTicker",
+    "displayName": "Stock Ticker",
+    "aliases": [
+      "STOCK-TICKER",
+      "STOCK_TICKER",
+      "Stock Ticker",
+      "stock ticker",
+      "stock-ticker",
+      "stockCode",
+      "stockSymbol",
+      "stock_code",
+      "stock_symbol",
+      "stock_ticker",
+      "symbol",
+      "ticker",
+      "tickerSymbol",
+      "ticker_symbol"
+    ]
+  },
+  {
+    "key": "text",
+    "displayName": "Text",
+    "aliases": [
+      "TEXT",
+      "Text",
+      "body",
+      "content",
+      "message",
+      "str",
+      "string"
+    ]
+  },
+  {
+    "key": "twitterUrl",
+    "displayName": "Twitter Url",
+    "aliases": [
+      "TWITTER-URL",
+      "TWITTER_URL",
+      "Twitter URL",
+      "Twitter Url",
+      "X URL",
+      "twitter",
+      "twitter url",
+      "twitter-url",
+      "twitterLink",
+      "twitterProfile",
+      "twitter_link",
+      "twitter_profile",
+      "twitter_url",
+      "x url",
+      "x-url",
+      "xProfile",
+      "x_profile",
+      "x_url"
+    ]
+  },
+  {
+    "key": "url",
+    "displayName": "Url",
+    "aliases": [
+      "URL",
+      "Url",
+      "address",
+      "href",
+      "link",
+      "uri",
+      "webAddress",
+      "webUrl",
+      "web_address",
+      "web_url",
+      "website"
+    ]
+  },
+  {
+    "key": "yearsExperience",
+    "displayName": "Years Experience",
+    "aliases": [
+      "YEARS-EXPERIENCE",
+      "YEARS_EXPERIENCE",
+      "Years Experience",
+      "experience",
+      "experienceYears",
+      "experience_years",
+      "years experience",
+      "years-experience",
+      "yearsExp",
+      "years_exp",
+      "years_experience",
+      "yoe"
+    ]
+  }
+]

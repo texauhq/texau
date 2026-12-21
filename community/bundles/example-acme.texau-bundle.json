@@ -1,0 +1,199 @@
+{
+  "format": "texau.integration-bundle",
+  "version": 1,
+  "metadata": {
+    "name": "Example Acme Enrichment Bundle",
+    "description": "Reference integration bundle demonstrating a package with /me auth validation, two API enrichment actions, and a multi-step waterfall template.",
+    "author": "texau-community",
+    "source": "community/bundles/example-acme.texau-bundle.json",
+    "tags": ["example", "enrichment", "company"]
+  },
+  "packages": [
+    {
+      "packageKey": "example-acme",
+      "displayName": "Example Acme",
+      "description": "Reference company and contact enrichment API for community bundle contributors.",
+      "iconUrl": "https://cdn.acme.example.com/icons/acme.png",
+      "categories": ["enrichment"],
+      "allowedHosts": ["api.acme.example.com"],
+      "authConfig": {
+        "type": "api_key",
+        "fields": [
+          {
+            "name": "X-API-Key",
+            "placement": "header",
+            "label": "Acme API Key",
+            "description": "API key from your Acme developer dashboard."
+          }
+        ]
+      },
+      "testConfig": {
+        "endpoint": "https://api.acme.example.com/v1/me",
+        "method": "GET",
+        "headers": {
+          "X-API-Key": "{{api_key}}",
+          "Accept": "application/json"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "actionKey": "example-acme-enrich-company",
+      "actionName": "example-acme-enrich-company",
+      "displayName": "Enrich Company by Domain",
+      "description": "Fetches firmographic details for a company given its primary web domain.",
+      "ragDescription": "Enriches a company domain with name, employee count, and headquarters city using Example Acme.",
+      "packageKey": "example-acme",
+      "type": "api",
+      "version": 1,
+      "iconUrl": "https://cdn.acme.example.com/icons/company.png",
+      "documentationUrl": "https://docs.acme.example.com/api/companies-enrich",
+      "categories": ["enrichment"],
+      "dataSemanticType": ["companyName", "employeeCount", "city"],
+      "inputParameterSchema": [
+        {
+          "name": "domain",
+          "displayName": "Company Domain",
+          "description": "Primary domain name of the company (for example, acme.example.com).",
+          "type": "string",
+          "required": true,
+          "dataSemanticType": "companyDomain"
+        }
+      ],
+      "outputParameterSchema": [
+        {
+          "name": "company_name",
+          "displayName": "Company Name",
+          "type": "string",
+          "outputPath": "$.data.name",
+          "dataSemanticType": "companyName",
+          "valueMustExist": true
+        },
+        {
+          "name": "employee_count",
+          "displayName": "Employee Count",
+          "type": "number",
+          "outputPath": "$.data.metrics.employees",
+          "dataSemanticType": "employeeCount"
+        },
+        {
+          "name": "city",
+          "displayName": "Headquarters City",
+          "type": "string",
+          "outputPath": "$.data.location.city",
+          "dataSemanticType": "city"
+        }
+      ],
+      "pricingConfig": {
+        "credits": {
+          "basic": 1
+        }
+      },
+      "actionConfig": {
+        "url": "https://api.acme.example.com/v1/companies/enrich",
+        "method": "POST",
+        "headers": {
+          "X-API-Key": "{{api_key}}",
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        "body": {
+          "domain": "{{domain}}"
+        },
+        "maxRetries": 2,
+        "maxRetryDelay": 5000
+      }
+    },
+    {
+      "actionKey": "example-acme-find-company-by-name",
+      "actionName": "example-acme-find-company-by-name",
+      "displayName": "Find Company by Name",
+      "description": "Searches Example Acme for a company record using its display name as a fallback.",
+      "ragDescription": "Fallback company lookup by company name when domain lookup returns no match.",
+      "packageKey": "example-acme",
+      "type": "api",
+      "version": 1,
+      "iconUrl": "https://cdn.acme.example.com/icons/company-search.png",
+      "documentationUrl": "https://docs.acme.example.com/api/companies-search",
+      "categories": ["enrichment"],
+      "dataSemanticType": ["companyName", "companyDomain"],
+      "inputParameterSchema": [
+        {
+          "name": "company_name",
+          "displayName": "Company Name",
+          "description": "Display name of the company to search for.",
+          "type": "string",
+          "required": true,
+          "dataSemanticType": "companyName"
+        }
+      ],
+      "outputParameterSchema": [
+        {
+          "name": "company_name",
+          "displayName": "Company Name",
+          "type": "string",
+          "outputPath": "$.data.name",
+          "dataSemanticType": "companyName",
+          "valueMustExist": true
+        },
+        {
+          "name": "company_domain",
+          "displayName": "Company Domain",
+          "type": "string",
+          "outputPath": "$.data.domain",
+          "dataSemanticType": "companyDomain"
+        }
+      ],
+      "pricingConfig": {
+        "credits": {
+          "basic": 1
+        }
+      },
+      "actionConfig": {
+        "url": "https://api.acme.example.com/v1/companies/search",
+        "method": "GET",
+        "headers": {
+          "X-API-Key": "{{api_key}}",
+          "Accept": "application/json"
+        },
+        "query": {
+          "name": "{{company_name}}"
+        },
+        "maxRetries": 2,
+        "maxRetryDelay": 5000
+      }
+    }
+  ],
+  "waterfalls": [
+    {
+      "templateKey": "example-acme-company-waterfall",
+      "templateName": "Example Acme Company Lookup Waterfall",
+      "description": "Enriches a company by domain first, falling back to company name search if no match is found.",
+      "category": "enrichment",
+      "tags": ["company", "enrichment", "example"],
+      "useCase": "Resolve canonical company name from either a domain or company name column.",
+      "version": 1,
+      "stopOnFirstSuccess": true,
+      "maxProvidersToTry": 2,
+      "actionSequence": [
+        "example-acme-enrich-company",
+        "example-acme-find-company-by-name"
+      ],
+      "actionOutputFields": {
+        "example-acme-enrich-company": "company_name",
+        "example-acme-find-company-by-name": "company_name"
+      },
+      "aggregatedInputMapping": {
+        "domain": "domain",
+        "company_name": "company_name"
+      },
+      "aggregatedOutputMapping": {
+        "company_name": "company_name"
+      },
+      "runSettings": {
+        "run_condition": "{{domain}} IS NOT EMPTY OR {{company_name}} IS NOT EMPTY"
+      }
+    }
+  ]
+}

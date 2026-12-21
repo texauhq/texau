@@ -1,0 +1,33 @@
+# Build context for the Go images (services/backend, services/workflow).
+# They build from the repo root and run `COPY . .`, so everything not listed
+# here ends up in the builder stage. The frontend image builds from ./web and
+# uses web/.dockerignore instead.
+
+.git
+.github
+.vscode
+.claude
+
+# Frontend source and its node_modules: never needed by the Go builds.
+web
+**/node_modules
+
+# Infra, docs and deploy-only files.
+infra
+docs
+docker-compose*.yml
+Caddyfile
+
+# Secrets and local env.
+.env
+.env.*
+!.env.example
+**/.env
+!**/.env.example
+
+# Build output and local tooling.
+**/bin
+**/tmp
+**/*.test
+**/coverage.out
+**/coverage.html

@@ -1,0 +1,20 @@
+{
+  "version": "dev",
+  "edition": "hosted",
+  "auth": { "provider": "clerk" },
+  "billingEnabled": true,
+  "copilotEnabled": true,
+  "aiProviders": [],
+  "richApiRequired": false,
+  "emailEnabled": true,
+  "allowSignup": true,
+  "agentAccessEnabled": false,
+  "integrations": { "hubspot": true, "pipedrive": true, "gohighlevel": true },
+  "services": {
+    "storage": true,
+    "email": true,
+    "analytics": true,
+    "featureFlags": true,
+    "tracing": true
+  }
+}

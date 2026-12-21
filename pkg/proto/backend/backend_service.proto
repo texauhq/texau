@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package backend;
+
+option go_package = "github.com/texauhq/texau-v3-workflows/pkg/proto/backend";
+
+// BackendService provides backend operations for other services
+service BackendService {
+  // CheckAndAwardMilestone checks if a milestone is eligible and awards credits
+  rpc CheckAndAwardMilestone(CheckMilestoneRequest) returns (CheckMilestoneResponse);
+
+  // Future endpoints can be added here:
+  // rpc GetWorkspaceSettings(WorkspaceRequest) returns (WorkspaceResponse);
+  // rpc UpdateWorkspaceSettings(UpdateWorkspaceRequest) returns (UpdateWorkspaceResponse);
+}
+
+// CheckMilestoneRequest contains the milestone check request
+message CheckMilestoneRequest {
+  string workspace_id = 1;
+  MilestoneType milestone_type = 2;
+  map<string, string> metadata = 3;
+}
+
+// CheckMilestoneResponse contains the result of milestone check
+message CheckMilestoneResponse {
+  bool success = 1;
+  bool already_awarded = 2;
+  int32 credits_awarded = 3;
+  string message = 4;
+  string error = 5;
+}
+
+// MilestoneType enum for all supported milestones
+enum MilestoneType {
+  MILESTONE_TYPE_UNSPECIFIED = 0;
+  MILESTONE_TYPE_IMPORT_CRM_DATA = 1;
+  MILESTONE_TYPE_RUN_TABLE_WATERFALL = 2;
+  MILESTONE_TYPE_RUN_TABLE_WEBHOOK = 3;
+  MILESTONE_TYPE_RUN_TABLE_SCHEDULER = 4;
+  MILESTONE_TYPE_SAVE_TABLE_TEMPLATE = 5;
+}

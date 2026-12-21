@@ -1,0 +1,87 @@
+/* TexAu brand overrides for driver.js popover */
+.driver-popover {
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.18), 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+  padding: 20px 24px 20px !important;
+  /* Browser zoom shrinks the effective viewport in CSS px, leaving driver.js less room to
+     place the popover without overlapping its target. Sizing off vw/vh instead of a fixed
+     px value keeps the popover fitting the available space at any zoom level. */
+  max-width: min(300px, calc(100vw - 32px)) !important;
+  max-height: calc(100vh - 32px) !important;
+  overflow-y: auto !important;
+  font-family: inherit !important;
+  border: 1px solid var(--border) !important;
+}
+
+.driver-popover-title {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--foreground) !important;
+  margin-bottom: 6px !important;
+  line-height: 1.4 !important;
+}
+
+.driver-popover-description {
+  font-size: 13px !important;
+  color: var(--muted-foreground) !important;
+  line-height: 1.55 !important;
+}
+
+.driver-popover-footer {
+  margin-top: 16px !important;
+  gap: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.driver-popover-next-btn {
+  background: var(--ring) !important;
+  color: var(--primary-foreground) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background 0.15s !important;
+  text-shadow: none !important;
+}
+
+.driver-popover-next-btn:hover {
+  background: var(--ring) !important;
+}
+
+.driver-popover-prev-btn {
+  background: var(--background) !important;
+  color: var(--muted-foreground) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background 0.15s !important;
+  text-shadow: none !important;
+}
+
+.driver-popover-prev-btn:hover {
+  background: var(--muted) !important;
+}
+
+.driver-popover-close-btn {
+  color: var(--muted-foreground) !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  margin-left: auto !important;
+}
+
+.driver-popover-close-btn:hover {
+  color: var(--muted-foreground) !important;
+}
+
+.driver-popover-arrow {
+  display: none !important;
+}

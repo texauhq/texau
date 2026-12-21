@@ -1,0 +1,33 @@
+name: Integration request
+description: Ask for a new data provider, CRM or other integration.
+labels: [integration, triage]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider or app
+      placeholder: Example Inc.
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: API documentation link
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What you want to do with it
+      description: For example, which data you want in a column, or where you want rows sent.
+    validations:
+      required: true
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Can you open a pull request for it?
+      description: docs/public/developers/ explains how to add an integration.
+      options:
+        - "Yes"
+        - "Maybe, with guidance"
+        - "No"

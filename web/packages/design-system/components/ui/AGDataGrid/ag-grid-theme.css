@@ -1,0 +1,757 @@
+/* AG Grid Custom Theme Integration */
+/* Note: Legacy CSS imports removed - using Theming API (themeQuartz.withParams) instead */
+
+/* Custom AG Grid theme variables to match your design system */
+.ag-theme-quartz,
+.ag-theme-quartz-dark {
+  /* Typography */
+  --ag-font-family: inherit;
+  --ag-font-size: 14px;
+  --ag-row-height: 36px;
+
+  /* Colors - Light theme */
+  --ag-foreground-color: var(--foreground);
+  --ag-background-color: var(--background);
+  --ag-header-foreground-color: var(--muted-foreground);
+  --ag-header-background-color: color-mix(in srgb, var(--muted) 8%, transparent);
+  --ag-odd-row-background-color: var(--background);
+  --ag-row-hover-color: color-mix(in srgb, var(--muted) 20%, transparent);
+  --ag-selected-row-background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+  --ag-range-selection-border-color: var(--primary);
+
+  /* Borders */
+  --ag-border-color: var(--border);
+  --ag-row-border-color: color-mix(in srgb, var(--border) 50%, transparent);
+  --ag-border-radius: 0.375rem;
+
+  /* Padding */
+  --ag-cell-horizontal-padding: 0.75rem;
+  --ag-cell-vertical-padding: 0.5rem;
+
+  /* Checkbox */
+  --ag-checkbox-checked-color: var(--primary);
+  --ag-checkbox-unchecked-color: var(--muted-foreground);
+  --ag-checkbox-indeterminate-color: var(--primary);
+
+  /* Input fields */
+  --ag-input-focus-border-color: var(--ring);
+
+  /* Icons */
+  --ag-icon-font-color: var(--muted-foreground);
+}
+
+/* Dark theme overrides */
+.ag-theme-quartz-dark {
+  --ag-foreground-color: var(--foreground);
+  --ag-background-color: var(--background);
+  --ag-header-background-color: color-mix(in srgb, var(--muted) 20%, transparent);
+  --ag-odd-row-background-color: var(--background);
+  --ag-row-hover-color: color-mix(in srgb, var(--muted) 40%, transparent);
+  --ag-selected-row-background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+/* Custom row selection styles */
+.ag-theme-quartz .ag-row-selected,
+.ag-theme-quartz-dark .ag-row-selected {
+  border-left: 2px solid var(--primary);
+}
+
+/* Pagination controls styling */
+.ag-theme-quartz .ag-paging-panel,
+.ag-theme-quartz-dark .ag-paging-panel {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Filter panel styling */
+.ag-theme-quartz .ag-filter,
+.ag-theme-quartz-dark .ag-filter {
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+}
+
+/* Loading overlay */
+.ag-theme-quartz .ag-overlay-loading-center,
+.ag-theme-quartz-dark .ag-overlay-loading-center {
+  border: none;
+  background-color: color-mix(in srgb, var(--background) 95%, transparent);
+  padding: 2rem;
+  border-radius: 0.5rem;
+}
+
+/* Floating filters */
+.ag-theme-quartz .ag-floating-filter-body,
+.ag-theme-quartz-dark .ag-floating-filter-body {
+  padding: 0.25rem 0.5rem;
+}
+
+/* Column headers */
+.ag-theme-quartz .ag-header-cell,
+.ag-theme-quartz-dark .ag-header-cell {
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  padding: 0 0.75rem;
+  height: 2.125rem;
+  line-height: 2.125rem;
+}
+
+.ag-theme-quartz .ag-header-cell:hover,
+.ag-theme-quartz-dark .ag-header-cell:hover {
+  background-color: color-mix(in srgb, var(--muted) 15%, transparent);
+}
+
+/* Header cell content wrapper */
+.ag-theme-quartz .ag-header-cell-comp-wrapper,
+.ag-theme-quartz-dark .ag-header-cell-comp-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+/* Header cell label */
+.ag-theme-quartz .ag-header-cell-text,
+.ag-theme-quartz-dark .ag-header-cell-text {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+/* Centered header class */
+.ag-header-cell-center .ag-header-cell-comp-wrapper {
+  justify-content: center;
+}
+
+.ag-header-cell-center .ag-header-cell-label {
+  justify-content: center;
+}
+
+.ag-header-cell-center .ag-header-cell-text {
+  text-align: center;
+}
+
+/* Header menu button */
+.ag-theme-quartz .ag-header-menu-button,
+.ag-theme-quartz-dark .ag-header-menu-button {
+  color: var(--muted-foreground);
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.ag-theme-quartz .ag-header-cell:hover .ag-header-menu-button,
+.ag-theme-quartz-dark .ag-header-cell:hover .ag-header-menu-button {
+  opacity: 1;
+}
+
+/* Custom header styles with colored icons */
+.ag-theme-quartz .header-find-email::before,
+.ag-theme-quartz-dark .header-find-email::before {
+  content: "📧";
+  margin-right: 0.375rem;
+}
+
+.ag-theme-quartz .ag-header-cell-text.header-find-email,
+.ag-theme-quartz-dark .ag-header-cell-text.header-find-email {
+  color: var(--foreground);
+}
+
+.ag-theme-quartz .header-scrape-website::before,
+.ag-theme-quartz-dark .header-scrape-website::before {
+  content: "🌐";
+  margin-right: 0.375rem;
+}
+
+.ag-theme-quartz .ag-header-cell-text.header-scrape-website,
+.ag-theme-quartz-dark .ag-header-cell-text.header-scrape-website {
+  color: var(--foreground);
+}
+
+.ag-theme-quartz .header-icp-score::before,
+.ag-theme-quartz-dark .header-icp-score::before {
+  content: "📊";
+  margin-right: 0.375rem;
+}
+
+.ag-theme-quartz .ag-header-cell-text.header-icp-score,
+.ag-theme-quartz-dark .ag-header-cell-text.header-icp-score {
+  color: var(--foreground);
+}
+
+/* Selected cell: 2px ring, no fill */
+.ag-theme-quartz .ag-cell-focus,
+.ag-theme-quartz-dark .ag-cell-focus {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: -2px !important;
+  border-color: transparent !important;
+}
+
+/* Cell styling */
+.ag-theme-quartz .ag-cell,
+.ag-theme-quartz-dark .ag-cell {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Row styling */
+.ag-theme-quartz .ag-row,
+.ag-theme-quartz-dark .ag-row {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+
+.ag-theme-quartz .ag-row:last-child,
+.ag-theme-quartz-dark .ag-row:last-child {
+  border-bottom: none;
+}
+
+/* Pinned columns (no shadows for smoother scroll) */
+.ag-theme-quartz .ag-pinned-left-cols-container,
+.ag-theme-quartz-dark .ag-pinned-left-cols-container,
+.ag-theme-quartz .ag-pinned-right-cols-container,
+.ag-theme-quartz-dark .ag-pinned-right-cols-container {
+  box-shadow: none;
+}
+
+/* Sort icons */
+.ag-theme-quartz .ag-sort-ascending-icon,
+.ag-theme-quartz .ag-sort-descending-icon,
+.ag-theme-quartz-dark .ag-sort-ascending-icon,
+.ag-theme-quartz-dark .ag-sort-descending-icon {
+  color: var(--primary);
+}
+
+/* Scrollbar styling */
+.ag-theme-quartz .ag-body-horizontal-scroll,
+.ag-theme-quartz .ag-body-vertical-scroll,
+.ag-theme-quartz-dark .ag-body-horizontal-scroll,
+.ag-theme-quartz-dark .ag-body-vertical-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent) transparent;
+}
+
+.ag-theme-quartz .ag-body-horizontal-scroll::-webkit-scrollbar,
+.ag-theme-quartz .ag-body-vertical-scroll::-webkit-scrollbar,
+.ag-theme-quartz-dark .ag-body-horizontal-scroll::-webkit-scrollbar,
+.ag-theme-quartz-dark .ag-body-vertical-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ag-theme-quartz .ag-body-horizontal-scroll::-webkit-scrollbar-thumb,
+.ag-theme-quartz .ag-body-vertical-scroll::-webkit-scrollbar-thumb,
+.ag-theme-quartz-dark .ag-body-horizontal-scroll::-webkit-scrollbar-thumb,
+.ag-theme-quartz-dark .ag-body-vertical-scroll::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+  border-radius: 4px;
+}
+
+.ag-theme-quartz .ag-body-horizontal-scroll::-webkit-scrollbar-thumb:hover,
+.ag-theme-quartz .ag-body-vertical-scroll::-webkit-scrollbar-thumb:hover,
+.ag-theme-quartz-dark .ag-body-horizontal-scroll::-webkit-scrollbar-thumb:hover,
+.ag-theme-quartz-dark .ag-body-vertical-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
+}
+
+/* Menu styling */
+.ag-theme-quartz .ag-menu,
+.ag-theme-quartz-dark .ag-menu {
+  border-radius: 0.375rem;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Context menu list and options: flex layout for custom menu items (e.g. Run rows + credits pill) */
+.ag-texau-theme .ag-menu-list {
+  display: flex;
+  flex-direction: column;
+}
+.ag-texau-theme .ag-menu-option {
+  display: flex;
+  align-items: center;
+}
+.ag-texau-theme .ag-menu-option-part {
+  display: flex;
+  align-items: center;
+}
+.ag-texau-theme .ag-menu-option-icon {
+  width: 28px;
+  min-width: 28px;
+  justify-content: center;
+}
+.ag-texau-theme .ag-menu-option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Dropdown styling */
+.ag-theme-quartz .ag-select,
+.ag-theme-quartz-dark .ag-select {
+  border-radius: 0.375rem;
+}
+
+/* Button styling */
+.ag-theme-quartz .ag-standard-button,
+.ag-theme-quartz-dark .ag-standard-button {
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+}
+
+.ag-theme-quartz .ag-standard-button:hover,
+.ag-theme-quartz-dark .ag-standard-button:hover {
+  background-color: color-mix(in srgb, var(--primary) 90%, transparent);
+}
+
+/* Popup styling */
+.ag-theme-quartz .ag-popup,
+.ag-theme-quartz-dark .ag-popup {
+  border-radius: 0.5rem;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Loading spinner */
+.ag-theme-quartz .ag-icon-loading,
+.ag-theme-quartz-dark .ag-icon-loading {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Right-aligned cells */
+.ag-theme-quartz .text-right,
+.ag-theme-quartz-dark .text-right {
+  text-align: right;
+  justify-content: flex-end;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .ag-theme-quartz,
+  .ag-theme-quartz-dark {
+    --ag-font-size: 12px;
+  }
+}
+/* ====================================================
+   TexAu Custom Theme - Figma Pixel-Perfect Design
+   ==================================================== */
+
+/* TexAu Theme Variables */
+.ag-texau-theme {
+  --ag-foreground-color: var(--foreground);
+  --ag-background-color: var(--background);
+  --ag-header-foreground-color: var(--foreground);
+  --ag-header-background-color: var(--background);
+  --ag-odd-row-background-color: var(--background);
+  --ag-row-hover-color: transparent;
+  --ag-selected-row-background-color: color-mix(in srgb, var(--primary) 6%, transparent);
+  --ag-border-color: var(--border);
+  --ag-row-border-color: var(--border);
+  --ag-secondary-border-color: var(--border);
+  --ag-header-height: 34px;
+  --ag-row-height: 37px;
+  --ag-cell-horizontal-padding: 16px;
+  --ag-header-cell-horizontal-padding: 16px;
+  --ag-font-size: 14px;
+  --ag-font-family: var(--font-sans);
+  --ag-header-font-size: 12px;
+  --ag-header-font-weight: 400;
+  --ag-checkbox-checked-color: var(--ring);
+  --ag-checkbox-unchecked-color: var(--input);
+  --ag-checkbox-border-radius: 4px;
+  --ag-border-radius: 0px;
+  --ag-wrapper-border-radius: 0px;
+  --ag-cell-horizontal-border: solid var(--border);
+}
+
+/* Root wrapper */
+.ag-texau-theme .ag-root-wrapper {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Header */
+.ag-texau-theme .ag-header {
+  background-color: var(--background) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* Header cells */
+.ag-texau-theme .ag-header-cell {
+  padding: 0 !important;
+  border-right: none !important;
+  overflow: visible !important;
+}
+
+.ag-texau-theme .ag-header-cell.ag-header-colored {
+  padding: 0 !important;
+  border-right: none !important;
+}
+
+.ag-texau-theme .ag-header-cell:last-child {
+  border-right: none !important;
+}
+
+/* Header cell label */
+.ag-texau-theme .ag-header-cell-label {
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--foreground) !important;
+  letter-spacing: -0.06px !important;
+}
+
+/* Header cell text */
+.ag-texau-theme .ag-header-cell-text {
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--foreground) !important;
+}
+
+/* Header row */
+.ag-texau-theme .ag-header-row {
+  font-family: var(--font-sans) !important;
+}
+
+/* Cells */
+.ag-texau-theme .ag-cell {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  font-size: 14px !important;
+  color: var(--foreground) !important;
+  line-height: 1.2 !important;
+  display: flex !important;
+  align-items: center !important;
+  border-right: 1px solid var(--border) !important;
+  border-bottom: none !important;
+}
+
+.ag-texau-theme .ag-cell.texau-gutter-cell {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  background-color: var(--ag-data-background-color);
+}
+
+.ag-texau-theme .ag-row:is(.ag-row-hover, .ag-row-focus) .ag-cell.texau-gutter-cell {
+  background-color: transparent;
+}
+
+.ag-texau-theme .texau-gutter-cell:is([col-id="rowNumber"], [col-id="rowSelect"]) {
+  border-right: none !important;
+}
+
+.ag-texau-theme .texau-gutter-header::after,
+.ag-texau-theme .texau-gutter-group::after {
+  border-right: none;
+}
+
+.ag-texau-theme .ag-header-cell.texau-gutter-header {
+  background-color: var(--muted);
+}
+
+.ag-texau-theme .texau-gutter-header[col-id="rowActions"],
+.ag-texau-theme .texau-gutter-group {
+  box-shadow: inset -1px 0 var(--border);
+}
+
+.ag-texau-theme.texau-workbook-grid :is(.ag-pinned-left-header, .ag-pinned-left-cols-container) {
+  border-right: none !important;
+}
+
+.ag-texau-theme.texau-workbook-grid .ag-row-focus:not(.ag-row-hover, .ag-row-selected)::before {
+  background-color: var(--ag-row-hover-color);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.ag-texau-theme .ag-cell.texau-row-selected {
+  background-image: linear-gradient(var(--ag-selected-row-background-color), var(--ag-selected-row-background-color));
+}
+
+.ag-texau-theme .ag-cell:last-child:not(.ag-cell-focus):not(.ag-cell-inline-editing):not(.ag-cell-range-single-cell) {
+  border-right: 1px solid var(--border) !important;
+}
+
+.ag-texau-theme .ag-cell-wrapper {
+  width: 100%;
+}
+
+/* Rows */
+.ag-texau-theme .ag-row {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.ag-texau-theme .ag-row:hover {
+  background-color: transparent !important;
+}
+
+/* Row editing - keep row color, only change the editing cell */
+.ag-texau-theme .ag-row-editing {
+  background-color: inherit !important;
+}
+
+.ag-texau-theme .ag-row-editing .ag-cell {
+  background-color: inherit !important;
+}
+
+/* Selected cell: 2px ring, no fill */
+.ag-texau-theme .ag-cell-focus {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: -2px !important;
+  border-color: transparent !important;
+}
+
+/* Show blue border on the CELL when in editing mode - high specificity */
+.ag-texau-theme .ag-cell.ag-cell-inline-editing {
+  border: 1px solid var(--ring) !important;
+  outline: none !important;
+  background-color: transparent !important;
+}
+
+/* Ensure editing row cells that are being edited have blue border */
+.ag-texau-theme .ag-row-editing .ag-cell.ag-cell-inline-editing,
+.ag-texau-theme .ag-row-editing .ag-cell-focus.ag-cell-inline-editing {
+  border: 1px solid var(--ring) !important;
+  outline: none !important;
+}
+
+/* Inner editing elements - completely seamless, no borders/shadows */
+.ag-texau-theme .ag-cell-inline-editing .ag-cell-edit-wrapper,
+.ag-texau-theme .ag-cell-inline-editing .ag-cell-editor,
+.ag-texau-theme .ag-cell-inline-editing .ag-text-field-input-wrapper {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+}
+
+/* Remove any background change on focus */
+.ag-texau-theme .ag-cell-focus:not(.ag-cell-range-selected):focus-within {
+  background-color: transparent !important;
+}
+
+.ag-texau-theme .ag-cell-edit-wrapper {
+  height: 100% !important;
+  padding: 0 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.ag-texau-theme .ag-cell-editor {
+  height: 100% !important;
+  width: 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.ag-texau-theme .ag-cell-editor input,
+.ag-texau-theme .ag-text-field-input {
+  height: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 300 !important;
+  color: var(--foreground) !important;
+  box-shadow: none !important;
+}
+
+/* ====================================================
+   Row Selection Styling - Very Light Blue
+   ==================================================== */
+
+/* Selected row background - very light blue (high specificity to override theme) */
+.ag-texau-theme .ag-body-viewport .ag-row-selected,
+.ag-texau-theme .ag-pinned-left-cols-container .ag-row-selected,
+.ag-texau-theme .ag-pinned-right-cols-container .ag-row-selected,
+.ag-texau-theme .ag-row.ag-row-selected,
+.ag-texau-theme[class*="ag-theme"] .ag-row-selected,
+.ag-texau-theme [class*="ag-theme"] .ag-row-selected {
+  background-color: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+/* Selected row should not change on hover */
+.ag-texau-theme .ag-row.ag-row-selected:hover,
+.ag-texau-theme .ag-body-viewport .ag-row-selected:hover,
+.ag-texau-theme .ag-pinned-left-cols-container .ag-row-selected:hover {
+  background-color: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+/* Ensure cells in selected rows keep proper styling */
+.ag-texau-theme .ag-row-selected .ag-cell,
+.ag-texau-theme .ag-row.ag-row-selected .ag-cell {
+  background-color: transparent !important;
+}
+
+/* Pinned columns */
+.ag-texau-theme .ag-pinned-left-header,
+.ag-texau-theme .ag-pinned-left-cols-container {
+  border-right: 1px solid var(--border) !important;
+}
+
+/* Column header color backgrounds for different column types */
+.ag-texau-theme .ag-header-cell[data-column-type="input"] {
+  background-color: var(--muted) !important;
+}
+
+.ag-texau-theme .ag-header-cell[data-column-type="enrichment"] {
+  background-color: var(--muted) !important;
+}
+
+.ag-texau-theme .ag-header-cell[data-column-type="processor"] {
+  background-color: var(--muted) !important;
+}
+
+.ag-texau-theme .ag-header-cell[data-column-type="output"] {
+  background-color: var(--muted) !important;
+}
+
+/* ====================================================
+   Grouped Column Styling
+   ==================================================== */
+
+/* We intentionally mix grouped + ungrouped columns by wrapping ungrouped columns
+   in "blank" groups (so header levels remain consistent). Scope visual styling
+   so those blank group header cells disappear. */
+
+/* Blank wrapper groups should visually disappear */
+.ag-texau-theme .ag-header-group-cell.texau-empty-col-group,
+.ag-texau-theme .ag-header-group-cell-with-group.texau-empty-col-group {
+  border-top: none !important;
+  border-bottom: none !important;
+  background-color: transparent !important;
+}
+
+.ag-texau-theme .ag-header-group-cell.texau-empty-col-group .ag-header-group-text,
+.ag-texau-theme .ag-header-group-cell-with-group.texau-empty-col-group .ag-header-group-text {
+  display: none !important;
+}
+
+/* Waterfall (real) column groups keep distinct styling */
+.ag-texau-theme .ag-header-group-cell.texau-waterfall-col-group {
+  border-top: 2px solid var(--ring) !important;
+  background-color: var(--background) !important;
+}
+
+.ag-texau-theme .ag-header-group-cell-with-group.texau-waterfall-col-group {
+  background-color: var(--background) !important;
+  border-top: 2px solid var(--ring) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* Group header text styling */
+.ag-texau-theme .ag-header-group-text {
+  font-family: var(--font-sans) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--muted-foreground) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Child columns under a group get a subtle top indicator */
+.ag-texau-theme .ag-header-cell.ag-column-group-child {
+  border-top: 2px solid color-mix(in srgb, var(--ring) 50%, transparent) !important;
+}
+
+/* ====================================================
+   Range Selection Styling
+   ==================================================== */
+
+/* Range selection border */
+.ag-texau-theme .ag-cell-range-selected:not(.ag-cell-focus) {
+  background-color: color-mix(in srgb, var(--primary) 8%, transparent) !important;
+}
+
+/* Range selection single cell. A focused cell uses the 2px ring instead. */
+.ag-texau-theme .ag-cell-range-single-cell:not(.ag-cell-focus) {
+  border: 1px solid var(--ring) !important;
+}
+
+/* Multiple cell selection */
+.ag-texau-theme .ag-cell-range-selected-1:not(.ag-cell-focus) {
+  background-color: color-mix(in srgb, var(--primary) 12%, transparent) !important;
+}
+
+/* Range selection chart */
+.ag-texau-theme .ag-cell-range-chart {
+  background-color: color-mix(in srgb, var(--primary) 15%, transparent) !important;
+}
+
+/* Range selection handle (drag corner) */
+.ag-texau-theme .ag-fill-handle {
+  background-color: var(--ring) !important;
+}
+
+/* ====================================================
+   Column Selection Styling (Header Cmd/Ctrl+Click)
+   ==================================================== */
+
+/* Highlight all cells in selected columns with a very light blue background */
+.ag-texau-theme .ag-cell.ag-col-selected {
+  background-color: color-mix(in srgb, var(--primary) 8%, transparent) !important;
+}
+
+/* Grid colours. These come last so they win over the rules above. */
+.ag-theme-quartz,
+.ag-theme-quartz-dark,
+.ag-texau-theme {
+  --ag-header-background-color: var(--muted) !important;
+  --ag-cell-horizontal-border: solid var(--border) !important;
+  --ag-foreground-color: var(--foreground) !important;
+}
+
+.ag-texau-theme .ag-cell {
+  color: var(--foreground) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.ag-texau-theme .ag-header {
+  background-color: var(--muted) !important;
+}
+
+.ag-texau-theme .ag-cell:not(.ag-cell-focus):not(.ag-cell-inline-editing):not(.ag-cell-range-single-cell) {
+  border-right-color: var(--border) !important;
+}
+
+.ag-texau-theme .ag-cell.ag-cell-inline-editing,
+.ag-texau-theme .ag-row-editing .ag-cell.ag-cell-inline-editing,
+.ag-texau-theme .ag-row-editing .ag-cell-focus.ag-cell-inline-editing,
+.ag-texau-theme .ag-cell-range-single-cell:not(.ag-cell-focus) {
+  border: 1px solid var(--ring) !important;
+}
+
+.ag-texau-theme .ag-row {
+  border-bottom-color: var(--border) !important;
+}
+
+/* Long cell values (HTML, markdown) made the tooltip as big as the screen. Cap it and let it scroll. */
+.ag-tooltip {
+  max-width: 28rem;
+  max-height: 20rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

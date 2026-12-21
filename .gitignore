@@ -1,0 +1,213 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+main
+
+# Example binaries and build artifacts
+temporal-workflow-system
+texau-v3-workflows
+
+# Test binary, built with `go test -c`
+*.test
+/testing/
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+coverage.out
+coverage.html
+
+# Dependency directories
+vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.staging
+services/workflow/.env
+services/backend/.env
+# But keep example files
+!.env.example
+!.env.example.*
+!services/workflow/.env.example
+!services/workflow/.env.example.*
+!services/backend/.env.example
+!services/backend/.env.example.*
+
+# Coding-agent working files and plans/specs.
+# These are never committed. (Files already tracked stay tracked until removed.)
+# docs/internal/ is tracked here; scripts/export-include.txt keeps it out of the public export.
+.superpowers/
+**/docs/superpowers/
+.grok/
+.codex/
+.cursor/
+.gstack/
+.agents/
+.opencode/
+/notes/
+CLAUDE.local.md
+AGENTS.local.md
+*.agent-notes.md
+
+# IDE files
+.claude/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.postman/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Build artifacts
+dist/
+build/
+*.o
+*.a
+*.so.*
+
+# Go build cache
+.cache/
+go-build/
+
+# Test artifacts
+*.prof
+
+# Air (hot reload tool) files
+.air.toml
+tmp/
+
+# Local development files
+docker-compose.override.yml
+.local/
+
+# Secrets and keys
+*.key
+*.pem
+*.crt
+credentials/
+
+# Generated files
+*_gen.go
+
+# # Mock files (if using gomock or similar)
+*.mockery.yml
+
+# Code generation tools output
+*.gen.go
+*.generated.go
+
+# Wire dependency injection generated files
+wire_gen.go
+
+# Editor backups
+*~
+.#*
+\#*#
+
+# Development tools
+.golangci.yml
+
+# Node modules (if using any JS tools)
+node_modules/
+.pnpm-store/
+
+# Python (if using any python scripts)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Testing
+.testresults/
+lint_output.txt
+
+# Development and debugging
+debug
+debug.test
+__debug_bin
+.dlv/
+.vscode/launch.json
+.vscode/tasks.json
+
+# Performance profiling
+*.pprof
+cpu.prof
+mem.prof
+heap.prof
+goroutine.prof
+block.prof
+mutex.prof
+
+# Benchmark results
+*.bench
+benchmarks/
+performance/
+
+# Documentation generation
+docs/site/
+docs/build/
+
+# Service-specific debug and local config files
+services/workflow/__debug_*
+services/workflow/debug
+services/workflow/*.exe
+# Ignore compiled binaries (but not the workflow/ package folder)
+/services/workflow/workflow-service
+/services/workflow/texau-v3-workflows
+services/backend/__debug_*
+services/backend/debug
+services/backend/backend
+services/workflow/workflow
+# Frontend (web/) build output and local env. web/.gitignore covers the rest.
+web/**/.next/
+web/**/.turbo/
+web/**/.env.local
+web/**/.env*.local
+web/**/playwright-report/
+web/**/test-results/
+web/**/next-env.d.ts
+web/**/*.tsbuildinfo
+
+# Database backups written by scripts/upgrade.sh
+backups/
+.env.*.tmp
+.worktrees/
