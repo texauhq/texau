@@ -38,7 +38,7 @@
     "@types/node": "^22",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
-    "chromatic": "^12.0.0",
+    "chromatic": "^19.0.1",
     "postcss": "^8",
     "storybook": "^10.6.9",
     "tailwindcss": "^4.1.7",
