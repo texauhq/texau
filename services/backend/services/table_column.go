@@ -3010,7 +3010,7 @@ func (s *service) validateConfigReferences(ctx context.Context, tableID string, 
 func isPlaceholderDirectParam(param map[string]interface{}) bool {
 	inputType, _ := param["input_type"].(string)
 	paramType, _ := param["type"].(string)
-	return inputType == models.InputTypeDirect && paramType != "select" && paramType != "dynamic_select"
+	return inputType == models.InputTypeDirect && paramType != "select" && paramType != "multi_select" && paramType != "dynamic_select"
 }
 
 // directPlaceholderRe mirrors the workflow engine's templateVarRe (services/workflow/utils/substitution.go).
@@ -3694,7 +3694,7 @@ func (s *service) handleOutputMappingChanges(
 			}
 		}
 
-		if childID, isString := value.(string); isString && column.ColumnType == "processor" {
+		if childID, isString := value.(string); isString && (column.ColumnType == "processor" || column.ColumnType == "datasource" || column.ColumnType == "out") {
 			if childID == "" || childID != fieldToChildID[fieldName] {
 				return nil, nil, backendErrors.NewFieldValidationError("output_mapping."+fieldName, fmt.Sprintf("Output %q must reference its saved child column", fieldName))
 			}

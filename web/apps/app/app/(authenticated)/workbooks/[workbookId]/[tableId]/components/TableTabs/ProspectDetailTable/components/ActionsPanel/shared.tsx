@@ -3,6 +3,8 @@
 import { AssetIcon } from '@/components/AssetIcon';
 import { Button } from "@repo/design-system/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@repo/design-system/components/ui/select";
+import { MultiSelect } from "@repo/design-system/components/ui/multi-select";
+import { parseMultiSelectValue, serializeMultiSelectValue } from "@/lib/multiSelectValue";
 import { DynamicSelect } from "@repo/design-system/components/ui/dynamic-select";
 import { Input } from "@repo/design-system/components/ui/input";
 import { SlateColumnBadgeEditor } from "../../../MenuModalBody/EditColumnModal/ColumnBadgeEditor";
@@ -805,7 +807,8 @@ export const ApiActionDetailView: FC<{
         new Set(outputs.filter(o => !o.optional).map(o => o.name))
     );
 
-    const isChoiceInput = (input: ActionInputParameter) => input.type === "select" || input.type === "dynamic_select";
+    const isChoiceInput = (input: ActionInputParameter) =>
+        input.type === "select" || input.type === "multi_select" || input.type === "dynamic_select";
     // Datasource-backed columns (e.g. Lead Search, created via the Guided Setup / Sources tab
     // DataSourceDetail form) take literal values for their non-choice inputs: DataSourceDetail's
     // InputParameterField renders a plain text box for anything that isn't select/dynamic_select/
@@ -1146,6 +1149,17 @@ export const ApiActionDetailView: FC<{
                                         title={selectParamValues.text ?? ""}
                                         hasBlocks={!!slackBlocksInput && !!inputMapping[slackBlocksInput.name]}
                                         previewRow={previewRow}
+                                    />
+                                ) : input.type === "multi_select" ? (
+                                    <MultiSelect
+                                        options={(input.choices ?? []).map(choice => ({
+                                            value: choice.value,
+                                            label: choice.label ?? choice.value,
+                                        }))}
+                                        value={parseMultiSelectValue(selectParamValues[input.name])}
+                                        onChange={(next) => setSelectParamValues(prev => ({ ...prev, [input.name]: serializeMultiSelectValue(next) }))}
+                                        placeholder="Select options…"
+                                        className="w-full rounded-md border border-border bg-background px-3 py-1.5"
                                     />
                                 ) : input.type === "select" ? (
                                     <Select

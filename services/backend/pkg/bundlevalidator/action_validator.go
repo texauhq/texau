@@ -28,6 +28,7 @@ var validInputParamTypes = map[string]bool{
 	"array":          true,
 	"object":         true,
 	"select":         true,
+	"multi_select":   true,
 	"dynamic_select": true,
 	"filter":         true,
 }
@@ -304,6 +305,8 @@ func validateInputParameterSchema(res *Result, params []map[string]any) (map[str
 			validateDynamicSelectConfig(res, prefix, param["selectConfig"])
 		case "select":
 			validateLabelValueSlice(res, prefix+".choices", param["choices"], "choices is required when type is 'select'")
+		case "multi_select":
+			validateLabelValueSlice(res, prefix+".choices", param["choices"], "choices is required when type is 'multi_select'")
 		case "filter":
 			validateLabelValueSlice(res, prefix+".field", param["field"], "field is required when type is 'filter'")
 			validateLabelValueSlice(res, prefix+".operator", param["operator"], "operator is required when type is 'filter'")

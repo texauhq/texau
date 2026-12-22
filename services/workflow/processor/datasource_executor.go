@@ -851,8 +851,8 @@ paginationLoop:
 		if pagConfig != nil {
 			completed := platformRowsAffected > 0 || (platformResponseReceived && pageErr == nil)
 			reservedMax := pagConfig.MaxCount
-			// The backend reserves against the requested limit for hosted Lead Search.
-			if we.config.Features.PlatformProvidersEnabled && actionRegistry.ActionKey == "texau-lead-search" {
+			// The backend reserves against the requested limit for hosted RichAPI V2 search actions.
+			if we.config.Features.PlatformProvidersEnabled && (actionRegistry.ActionKey == "texau-lead-search" || actionRegistry.ActionKey == "texau-company-search" || actionRegistry.ActionKey == "texau-job-search") {
 				reservedMax = maxCount
 			}
 			event, totalCredits = listCreditSettlement(pricing, reservedMax, platformRowsAffected, completed)

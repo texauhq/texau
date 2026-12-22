@@ -1464,7 +1464,7 @@ func (e *Engine) processAPIResponse(ctx context.Context, req *utils.ExecutionReq
 				childCells = append(childCells, childCell)
 			}
 
-			if len(childCells) > 0 {
+			if len(childCells) > 0 && req.RowId != "" {
 				if err := e.dataManager.BulkUpsertCells(ctx, childCells); err != nil {
 					e.logger.WithError(ctx, err).WithFields(map[string]any{
 						"parent_column_id": req.Node.ID,
@@ -1778,15 +1778,7 @@ func singlePlaceholderName(s string) string {
 }
 
 func splitCommaValues(s string) []interface{} {
-	parts := strings.Split(s, ",")
-	out := make([]interface{}, 0, len(parts))
-	for _, part := range parts {
-		trimmed := strings.TrimSpace(part)
-		if trimmed != "" {
-			out = append(out, trimmed)
-		}
-	}
-	return out
+	return utils.SplitMultiValueInput(s)
 }
 
 func substituteDatasourceMap(m map[string]interface{}, req *utils.ExecutionRequest, opts utils.SubstitutionOptions, schema *utils.ValidationSchema) (map[string]interface{}, utils.SubstitutionResult) {

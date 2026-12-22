@@ -1271,11 +1271,22 @@ func multiColumnPriced(table *models.TableInstance, targetColumns []string) []st
 	return out
 }
 
+// isRichAPISearchAction reports whether actionKey is one of the hosted RichAPI V2 search
+// actions whose credit reservation and settlement use the column's requested limit.
+func isRichAPISearchAction(actionKey string) bool {
+	switch actionKey {
+	case "texau-lead-search", "texau-company-search", "texau-job-search":
+		return true
+	default:
+		return false
+	}
+}
+
 // perRecordCount is the number of records a per_record datasource column is held and estimated
-// on: max_count, or for a hosted lead search the limit the column asks for when that is lower.
+// on: max_count, or for a hosted search action the limit the column asks for when that is lower.
 func (s *service) perRecordCount(ctx context.Context, workspaceID string, pricing ActionPricing, datasourceConfig interface{}) int {
 	count := pricing.MaxCount
-	if pricing.ActionKey != "texau-lead-search" || datasourceConfig == nil || !s.texauProvidersFor(ctx, workspaceID) {
+	if !isRichAPISearchAction(pricing.ActionKey) || datasourceConfig == nil || !s.texauProvidersFor(ctx, workspaceID) {
 		return count
 	}
 	config, _ := s.parseJSONBToMap(datasourceConfig)

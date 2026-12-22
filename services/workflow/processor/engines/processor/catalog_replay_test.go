@@ -324,8 +324,8 @@ func loadReplayBundle(t *testing.T) *replayBundle {
 	require.NoError(t, replayCatalogErr)
 	require.NotNil(t, replayCatalogData)
 	require.Len(t, replayCatalogData.Packages, 21, "expected 21 active packages in effective catalog")
-	require.Len(t, replayCatalogData.Actions, 204, "expected 204 active actions in effective catalog")
-	require.Len(t, replayCatalogData.ActFixtures, 204, "expected 204 action fixtures matching active catalog")
+	require.Len(t, replayCatalogData.Actions, 206, "expected 206 active actions in effective catalog")
+	require.Len(t, replayCatalogData.ActFixtures, 206, "expected 206 action fixtures matching active catalog")
 	return replayCatalogData
 }
 

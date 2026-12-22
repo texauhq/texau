@@ -15,6 +15,8 @@ import { useBillingEnabled } from '@/providers/CapabilitiesProvider';
 import { HierarchicalAutoComplete } from '@repo/design-system/components/ui/HierarchicalAutoComplete';
 import { Button } from '@repo/design-system/components/ui/button';
 import { DynamicSelect } from '@repo/design-system/components/ui/dynamic-select';
+import { MultiSelect } from '@repo/design-system/components/ui/multi-select';
+import { parseMultiSelectValue, serializeMultiSelectValue } from '@/lib/multiSelectValue';
 import { Input } from '@repo/design-system/components/ui/input';
 import { Label } from '@repo/design-system/components/ui/label';
 import {
@@ -965,7 +967,34 @@ export const ProcessorConfigForm: React.FC<ProcessorConfigFormProps> = ({
     const key = input.name || input.displayName || `input-${index ?? 'unknown'}`;
     let control: React.ReactNode;
 
-    if (input.type === 'select') {
+    if (input.type === 'multi_select') {
+      const rawVal = formData.processorConfig.input_mapping?.[input.name] ?? '';
+      control = (
+        <div className="flex items-center gap-1.5">
+          <MultiSelect
+            options={(input.choices ?? []).map((choice: { label?: string; value: string }) => ({
+              value: choice.value,
+              label: choice.label ?? choice.value,
+            }))}
+            value={parseMultiSelectValue(rawVal)}
+            onChange={(next) => updateInputMapping(input.name, serializeMultiSelectValue(next))}
+            placeholder="Select options"
+            className="flex-1 min-w-0 rounded-md border border-border bg-background px-3 py-2"
+          />
+          {rawVal && !isOptionalRow && (
+            <button
+              type="button"
+              onClick={() => updateInputMapping(input.name, '')}
+              className="h-9 w-9 flex items-center justify-center rounded border border-border text-muted-foreground hover:text-destructive hover:border-destructive/24 hover:bg-destructive/10 shrink-0 transition-colors"
+              title="Clear selection"
+              aria-label="Clear selection"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+      );
+    } else if (input.type === 'select') {
       control = (
         <div className="flex items-center gap-1.5">
           <Select

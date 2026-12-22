@@ -1,7 +1,7 @@
 # Build stage
 # NOTE: Build context must be the repo root, not services/workflow/:
 #   docker build -f services/workflow/Dockerfile .
-FROM golang:1.26-alpine AS builder
+FROM public.ecr.aws/docker/library/golang:1.26-alpine AS builder
 
 RUN apk add --no-cache git ca-certificates tzdata
 
@@ -22,7 +22,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath \
     -o /app/main .
 
 # Runtime stage
-FROM alpine:3.20
+FROM public.ecr.aws/docker/library/alpine:3.20
 
 RUN apk --no-cache add ca-certificates tzdata curl && \
     addgroup -g 1001 -S appgroup && \

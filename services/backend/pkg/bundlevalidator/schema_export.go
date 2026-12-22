@@ -23,21 +23,21 @@ func GenerateJSONSchema(kind string) ([]byte, error) {
 		schema = standaloneSchemaDocument(
 			"https://texau.com/schemas/integration-bundle/v1/package.schema.json",
 			"TexAu Integration Package",
-			"Portable ActionPackage specification for TexAu integrations.",
+			"Portable ActionPackage specification for TexAu V3 integrations.",
 			packageSchemaObject(),
 		)
 	case "action":
 		schema = standaloneSchemaDocument(
 			"https://texau.com/schemas/integration-bundle/v1/action.schema.json",
 			"TexAu Integration Action",
-			"Portable ActionRegistry specification for TexAu integrations.",
+			"Portable ActionRegistry specification for TexAu V3 integrations.",
 			actionSchemaObject(),
 		)
 	case "waterfall":
 		schema = standaloneSchemaDocument(
 			"https://texau.com/schemas/integration-bundle/v1/waterfall.schema.json",
 			"TexAu Waterfall Template",
-			"Portable WaterfallTemplate specification for TexAu integrations.",
+			"Portable WaterfallTemplate specification for TexAu V3 integrations.",
 			waterfallSchemaObject(),
 		)
 	default:
@@ -210,7 +210,7 @@ func packageSchemaObject() map[string]any {
 }
 
 func actionSchemaObject() map[string]any {
-	inputTypes := []string{"string", "text", "number", "boolean", "array", "object", "select", "dynamic_select", "filter"}
+	inputTypes := []string{"string", "text", "number", "boolean", "array", "object", "select", "multi_select", "dynamic_select", "filter"}
 	outputTypes := []string{"string", "text", "number", "boolean", "array", "object"}
 
 	transformSchema := map[string]any{

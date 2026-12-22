@@ -8,6 +8,8 @@ import {
   SelectValue,
 } from '@repo/design-system/components/ui/select';
 import { DynamicSelect, type DynamicSelectOption } from '@repo/design-system/components/ui/dynamic-select';
+import { MultiSelect } from '@repo/design-system/components/ui/multi-select';
+import { parseMultiSelectValue, serializeMultiSelectValue } from '@/lib/multiSelectValue';
 import { Button } from '@repo/design-system/components/ui/button';
 import { Plus, Trash2, X } from 'lucide-react';
 import {
@@ -284,6 +286,27 @@ export const InputParameterField: React.FC<InputParameterFieldProps> = ({
         clearButtonNode={null}
         onFilterValidityChange={onFilterValidityChange}
       />
+    );
+  }
+
+  if (param?.type === 'multi_select') {
+    const selectedValues = parseMultiSelectValue(value);
+    const options: Option[] = (param?.choices ?? []).map((choice: Option) => ({
+      value: choice.value,
+      label: choice.label ?? choice.value,
+    }));
+
+    return (
+      <div className={wrapperClassName}>
+        <MultiSelect
+          options={options}
+          value={selectedValues}
+          onChange={(next) => onChange(serializeMultiSelectValue(next))}
+          placeholder={placeholder ?? 'Select options'}
+          className="flex-1 min-w-0 rounded-md border border-border bg-background px-3 py-2"
+        />
+        {showClearButton && renderClearButton()}
+      </div>
     );
   }
 

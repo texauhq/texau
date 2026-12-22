@@ -631,7 +631,7 @@ type actionParam struct {
 func isPlaceholderParam(p map[string]interface{}) bool {
 	it, _ := p["input_type"].(string)
 	t, _ := p["type"].(string)
-	return it == models.InputTypeDirect && t != "select" && t != "dynamic_select"
+	return it == models.InputTypeDirect && t != "select" && t != "multi_select" && t != "dynamic_select"
 }
 
 func actionInputs(a responses.ActionResponse) []actionParam {

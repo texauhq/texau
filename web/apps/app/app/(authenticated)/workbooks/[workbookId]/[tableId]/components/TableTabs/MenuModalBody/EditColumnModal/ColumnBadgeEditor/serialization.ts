@@ -118,7 +118,7 @@ export const deserialize = (text: string, columns: TableColumn[]): CustomElement
 /** Direct text inputs (not boolean/number/choice) take {{columnId}} placeholders in a template editor. */
 export const isTemplateInput = (input: { type?: string; input_type?: string }): boolean =>
   input.input_type === 'direct' &&
-  !['select', 'dynamic_select', 'filter', 'boolean', 'number', 'integer', 'float'].includes(input.type ?? '');
+  !['select', 'multi_select', 'dynamic_select', 'filter', 'boolean', 'number', 'integer', 'float'].includes(input.type ?? '');
 
 /** A saved value that is exactly a known column id is shown as that column's badge. */
 export const toEditorValue = (value: string, columns: TableColumn[]): string =>

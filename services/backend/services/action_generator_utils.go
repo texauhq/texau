@@ -797,10 +797,10 @@ func ValidateActionRegistryForSave(data *responses.ActionRegistryData) *Validati
 
 			// Validate type is one of allowed values
 			validTypes := map[string]bool{
-				"string": true, "text": true, "number": true, "boolean": true, "array": true, "object": true, "select": true, "dynamic_select": true, "filter": true,
+				"string": true, "text": true, "number": true, "boolean": true, "array": true, "object": true, "select": true, "multi_select": true, "dynamic_select": true, "filter": true,
 			}
 			if param.Type != "" && !validTypes[param.Type] {
-				result.Errors = append(result.Errors, fmt.Sprintf("inputParameterSchema[%d].type must be one of: string, text, number, boolean, array, object, select, dynamic_select, filter", i))
+				result.Errors = append(result.Errors, fmt.Sprintf("inputParameterSchema[%d].type must be one of: string, text, number, boolean, array, object, select, multi_select, dynamic_select, filter", i))
 			}
 
 			// Validate input_type if provided
@@ -835,10 +835,10 @@ func ValidateActionRegistryForSave(data *responses.ActionRegistryData) *Validati
 				}
 			}
 
-			// Validate choices for select type
-			if param.Type == "select" {
+			// Validate choices for select and multi_select types
+			if param.Type == "select" || param.Type == "multi_select" {
 				if len(param.Choices) == 0 {
-					result.Errors = append(result.Errors, fmt.Sprintf("inputParameterSchema[%d].choices is required when type is 'select'", i))
+					result.Errors = append(result.Errors, fmt.Sprintf("inputParameterSchema[%d].choices is required when type is '%s'", i, param.Type))
 				} else {
 					for j, rawChoice := range param.Choices {
 						var choice map[string]interface{}

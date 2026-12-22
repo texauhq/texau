@@ -53,7 +53,7 @@ func DirectInputFields(schemaJSON string) map[string]bool {
 			continue
 		}
 		paramType, _ := param["type"].(string)
-		if paramType == "select" || paramType == "dynamic_select" {
+		if paramType == "select" || paramType == "multi_select" || paramType == "dynamic_select" {
 			directFields[paramName] = true
 		}
 	}
@@ -73,7 +73,7 @@ func TemplateDirectInputFields(schemaJSON string) map[string]bool {
 		name, _ := p["name"].(string)
 		it, _ := p["input_type"].(string)
 		t, _ := p["type"].(string)
-		if name != "" && it == InputTypeDirect && t != "select" && t != "dynamic_select" {
+		if name != "" && it == InputTypeDirect && t != "select" && t != "multi_select" && t != "dynamic_select" {
 			out[name] = true
 		}
 	}
@@ -866,7 +866,7 @@ func SubstituteArray(arr []interface{}, req *ExecutionRequest, opts Substitution
 				if res.AllReplaced {
 					lookupName := strings.TrimSpace(strings.TrimSuffix(varName, "?"))
 					if opts.SplitOnCommaFields[lookupName] {
-						out = append(out, splitCommaValues(substituted)...)
+						out = append(out, SplitMultiValueInput(substituted)...)
 					} else {
 						out = append(out, tryConvertType(varName, substituted, opts))
 					}
@@ -916,6 +916,26 @@ func SubstituteArray(arr []interface{}, req *ExecutionRequest, opts Substitution
 		}
 	}
 	return out, result
+}
+
+// SplitMultiValueInput splits a multi-value input string into elements.
+// JSON string arrays (used by multi_select to preserve embedded commas) are decoded
+// verbatim; plain strings fall back to comma splitting.
+func SplitMultiValueInput(s string) []interface{} {
+	trimmed := strings.TrimSpace(s)
+	if strings.HasPrefix(trimmed, "[") {
+		var items []string
+		if err := json.Unmarshal([]byte(trimmed), &items); err == nil {
+			out := make([]interface{}, 0, len(items))
+			for _, item := range items {
+				if val := strings.TrimSpace(item); val != "" {
+					out = append(out, val)
+				}
+			}
+			return out
+		}
+	}
+	return splitCommaValues(s)
 }
 
 func splitCommaValues(s string) []interface{} {

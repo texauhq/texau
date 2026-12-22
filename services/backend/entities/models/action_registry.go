@@ -107,7 +107,7 @@ func IsDirectValueInputParam(param map[string]interface{}) bool {
 		return true
 	}
 	paramType, _ := param["type"].(string)
-	return paramType == "select" || paramType == "dynamic_select"
+	return paramType == "select" || paramType == "multi_select" || paramType == "dynamic_select"
 }
 
 // DirectValueInputFields parses an InputParameterSchema and returns the names of the

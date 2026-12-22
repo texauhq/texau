@@ -524,7 +524,7 @@ export function hasBrokenInputMapping(column: TableColumn, existingIds: Set<stri
     const inputSchema = parseInputSchema(column.processorConfig?.input_schema);
     const selectFieldNames = new Set(
       inputSchema
-        .filter((field) => field.type === 'select' || field.type === 'dynamic_select')
+        .filter((field) => field.type === 'select' || field.type === 'multi_select' || field.type === 'dynamic_select')
         .map((field) => field.name) ?? []
     );
 

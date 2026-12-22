@@ -91,7 +91,7 @@ function inputReferences(
   const result: ColumnReference[] = [];
   for (const [key, value] of Object.entries(record(config?.input_mapping) ?? {})) {
     const fieldSchema = schema.get(key);
-    if (fieldSchema?.type === 'select' || fieldSchema?.type === 'dynamic_select') continue;
+    if (fieldSchema?.type === 'select' || fieldSchema?.type === 'multi_select' || fieldSchema?.type === 'dynamic_select') continue;
     const label = typeof fieldSchema?.displayName === 'string' && fieldSchema.displayName
       ? fieldSchema.displayName
       : key;

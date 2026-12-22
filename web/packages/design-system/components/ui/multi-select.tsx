@@ -27,6 +27,10 @@ export interface MultiSelectProps {
   otherLabel?: string
   otherInputValue?: string
   onOtherInputChange?: (value: string) => void
+  /** For lists larger than this count, hide unselected options until the user types. Default: 30. */
+  requireSearchAbove?: number
+  /** Maximum number of matching options rendered at once. Default: 50. */
+  maxVisibleOptions?: number
 }
 
 export function MultiSelect({
@@ -41,8 +45,11 @@ export function MultiSelect({
   otherLabel = "Other",
   otherInputValue,
   onOtherInputChange,
+  requireSearchAbove = 30,
+  maxVisibleOptions = 50,
 }: MultiSelectProps) {
   const [open, setOpen] = React.useState(false)
+  const [search, setSearch] = React.useState("")
   const otherInputId = React.useId()
 
   const selectedSet = React.useMemo(() => new Set(value), [value])
@@ -55,6 +62,29 @@ export function MultiSelect({
 
     return [...options, { value: otherValue, label: otherLabel }]
   }, [options, withOtherInput, otherValue, otherLabel])
+
+  const trimmedSearch = search.trim().toLowerCase()
+  const needsSearch = mergedOptions.length > requireSearchAbove && trimmedSearch.length === 0
+
+  const { visibleOptions, hasMoreMatches } = React.useMemo(() => {
+    if (needsSearch) {
+      return {
+        visibleOptions: mergedOptions.filter((o) => selectedSet.has(o.value)),
+        hasMoreMatches: false,
+      }
+    }
+    const matches = trimmedSearch
+      ? mergedOptions.filter(
+          (o) =>
+            o.label.toLowerCase().includes(trimmedSearch) ||
+            o.value.toLowerCase().includes(trimmedSearch),
+        )
+      : mergedOptions
+    return {
+      visibleOptions: matches.slice(0, maxVisibleOptions),
+      hasMoreMatches: matches.length > maxVisibleOptions,
+    }
+  }, [mergedOptions, needsSearch, trimmedSearch, selectedSet, maxVisibleOptions])
 
   const getOptionLabel = React.useCallback(
     (optionValue: string) => {
@@ -141,11 +171,26 @@ export function MultiSelect({
         align="start"
         className="w-[var(--radix-popper-anchor-width)] min-w-[min(16rem,calc(100dvw-24px))] max-w-[min(90vw,calc(100dvw-24px))] border-0 p-0 shadow-md"
       >
-        <Command>
-          <CommandInput placeholder="Search..." disabled={disabled} />
+        <Command shouldFilter={false}>
+          <CommandInput
+            value={search}
+            onValueChange={setSearch}
+            placeholder={
+              mergedOptions.length > requireSearchAbove
+                ? `Type to search ${mergedOptions.length} options...`
+                : "Search..."
+            }
+            disabled={disabled}
+          />
           <CommandList>
-            <CommandEmpty>No matches found.</CommandEmpty>
-            {mergedOptions.map((option) => {
+            {needsSearch ? (
+              <div className="px-3 py-2 text-xs text-muted-foreground">
+                Type to search {mergedOptions.length} options...
+              </div>
+            ) : visibleOptions.length === 0 ? (
+              <CommandEmpty>No matches found.</CommandEmpty>
+            ) : null}
+            {visibleOptions.map((option) => {
               const isSelected = selectedSet.has(option.value)
               const isOtherRow = withOtherInput && option.value === otherValue
 
@@ -196,6 +241,11 @@ export function MultiSelect({
                 </React.Fragment>
               )
             })}
+            {hasMoreMatches && (
+              <div className="px-3 py-2 text-xs text-muted-foreground">
+                Showing first {maxVisibleOptions} matches. Keep typing to narrow results.
+              </div>
+            )}
           </CommandList>
         </Command>
       </PopoverContent>

@@ -264,7 +264,7 @@ func loadDSReplayBundle(t *testing.T) *dsReplayBundle {
 	require.NoError(t, dsReplayErr)
 	require.NotNil(t, dsReplayData)
 	require.Len(t, dsReplayData.Packages, 21)
-	require.Len(t, dsReplayData.Actions, 204)
+	require.Len(t, dsReplayData.Actions, 206)
 	return dsReplayData
 }
 
@@ -937,7 +937,7 @@ func TestCatalogReplay_AllDatasourceAndPaginatedActions(t *testing.T) {
 		}
 	}
 	require.Equal(t, 1, composioMultiCount, "expected only salesforce-soql-query as composio multi-output action")
-	require.Len(t, dsActions, 55, "expected 55 non-Composio datasource/paginated/multi-output actions")
+	require.Len(t, dsActions, 57, "expected 57 non-Composio datasource/paginated/multi-output actions")
 
 	for _, act := range dsActions {
 		act := act
