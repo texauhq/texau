@@ -37,7 +37,7 @@
 
 ---
 
-https://github.com/user-attachments/assets/21288b2a-576a-44b9-8c49-9e74385b4281
+[https://github.com/user-attachments/assets/21288b2a-576a-44b9-8c49-9e74385b4281](https://github.com/user-attachments/assets/e1490d7d-5aa9-42af-920d-e86fba7950aa)
 
 ## Why TexAu
 
