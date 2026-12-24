@@ -224,7 +224,7 @@ $Stamp = Get-Sha256Hex ($stampParts -join "`n")
 
 $ShouldBuild = $Force
 if (-not $ShouldBuild) {
-  if (-not (Test-Path $StampFile) -or ((Get-Content $StampFile -Raw).Trim() -ne $Stamp)) {
+  if (-not (Test-Path $StampFile) -or ([System.IO.File]::ReadAllText($StampFile).Trim() -ne $Stamp)) {
     $ShouldBuild = $true
   }
 }
