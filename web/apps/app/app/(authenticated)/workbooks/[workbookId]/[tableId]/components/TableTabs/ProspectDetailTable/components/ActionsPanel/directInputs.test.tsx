@@ -1,6 +1,7 @@
-import { cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { ApiActionCard, ApiActionDetailView, useSaveActionColumn } from './shared';
+import { ActionFavoriteButton, useActionFavorites } from './actionFavorites';
 import { toEditorValue } from '../../../MenuModalBody/EditColumnModal/ColumnBadgeEditor/serialization';
 
 const caps = vi.hoisted(() => ({ richApiRequired: true }));
@@ -89,6 +90,48 @@ test('verified RichAPI rates appear on action cards and in the edit view', () =>
 
   render(<ApiActionDetailView action={action} existingColumns={[]} />);
   expect(screen.getByText('RichAPI rate: 2 credits per call')).toBeTruthy();
+});
+
+test('the favorite star is a separate action and synchronizes between card lists', () => {
+  const action = {
+    id: 'email-finder-id',
+    actionKey: 'email-finder',
+    displayName: 'Email Finder Using LinkedIn URL (Waterfall)',
+    description: 'Find professional email addresses.',
+    pricingConfig: { credits: { basic: 5 } },
+  } as never;
+  const onPick = vi.fn();
+
+  function CardList({ label }: { label: string }) {
+    const favorites = useActionFavorites();
+    return (
+      <section aria-label={label}>
+        <ApiActionCard action={action} onClick={onPick} favorite={
+          <ActionFavoriteButton actionKey="email-finder" actionId="email-finder-id" favorites={favorites} />
+        } />
+      </section>
+    );
+  }
+
+  const storageKey = 'texau.enrichment.favorites';
+  // Previously saved favorites can use the action ID instead of its key.
+  window.localStorage.setItem(storageKey, JSON.stringify(['email-finder-id']));
+  try {
+    render(<><CardList label="All" /><CardList label="Enrichments" /></>);
+    const all = within(screen.getByRole('region', { name: 'All' }));
+    const enrichments = within(screen.getByRole('region', { name: 'Enrichments' }));
+    expect(all.getByText('5/row')).toBeTruthy();
+    fireEvent.click(all.getByRole('button', { name: 'Remove from favorites' }));
+    expect(onPick).not.toHaveBeenCalled();
+    expect(enrichments.getByRole('button', { name: 'Add to favorites' })).toBeTruthy();
+    fireEvent.click(enrichments.getByRole('button', { name: 'Add to favorites' }));
+    expect(all.getByRole('button', { name: 'Remove from favorites' })).toBeTruthy();
+    expect(JSON.parse(window.localStorage.getItem(storageKey) ?? '[]')).toEqual(['email-finder']);
+    fireEvent.click(all.getByRole('button', { name: 'Email Finder Using LinkedIn URL (Waterfall)' }));
+    expect(onPick).toHaveBeenCalledOnce();
+  } finally {
+    window.localStorage.removeItem(storageKey);
+  }
 });
 
 test('verified RichAPI rates are hidden in hosted mode', () => {

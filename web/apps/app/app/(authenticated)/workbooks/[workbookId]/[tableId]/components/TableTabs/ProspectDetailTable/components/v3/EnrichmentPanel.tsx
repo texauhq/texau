@@ -24,12 +24,13 @@ import { Button } from '@repo/design-system/components/ui/button';
 import { Input } from '@repo/design-system/components/ui/input';
 import { toast } from '@repo/design-system/components/ui/sonner';
 import { Tabs, TabsList, TabsTrigger } from '@repo/design-system/components/ui/tabs';
-import { ChevronLeft, Star, X } from 'lucide-react';
+import { ChevronLeft, X } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type ReactNode, type Ref, useEffect, useState } from 'react';
 import type { CreditBadge, SubViewHeaderState } from '../ActionsPanel/shared';
+import { ActionFavoriteButton, useActionFavorites } from '../ActionsPanel/actionFavorites';
 import { usePanelSlot } from './panelSlot';
 
 function focusSearch(input: HTMLInputElement | null) {
@@ -121,8 +122,6 @@ export function gtmRank(name: string | undefined): number {
   return GTM_RANK.find(([re]) => re.test(name ?? ""))?.[1] ?? 5;
 }
 
-const FAVORITES_KEY = 'texau.enrichment.favorites';
-
 export type EnrichmentPickerAction = {
   actionKey?: string;
   id?: string;
@@ -131,30 +130,6 @@ export type EnrichmentPickerAction = {
 };
 
 type PickerTab = 'all' | 'suggested' | 'favorites';
-
-function readFavoriteKeys(): string[] {
-  if (typeof window === 'undefined') {
-    return [];
-  }
-  try {
-    const raw = window.localStorage.getItem(FAVORITES_KEY);
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(parsed)) {
-      return [];
-    }
-    return parsed.filter((key): key is string => typeof key === 'string');
-  } catch {
-    return [];
-  }
-}
-
-function writeFavoriteKeys(keys: string[]) {
-  try {
-    window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(keys));
-  } catch {
-    // Storage can be full or blocked. The list in state still updates.
-  }
-}
 
 function actionMatchesSearch(action: EnrichmentPickerAction, search: string): boolean {
   const query = search.trim().toLowerCase();
@@ -183,34 +158,20 @@ export function EnrichmentPicker<T extends EnrichmentPickerAction>({
   actions: T[];
   search: string;
   onPick?: (action: T) => void;
-  renderAction?: (action: T) => ReactNode;
+  renderAction?: (action: T, favorite: ReactNode) => ReactNode;
   /** Fixed rows (AI, HTTP, formula). Shown on All only, already filtered by the caller. */
   leading?: ReactNode;
   /** Shown when the active tab has no action rows. */
   empty?: ReactNode;
 }) {
   const [tab, setTab] = useState<PickerTab>('all');
-  const [favoriteKeys, setFavoriteKeys] = useState<string[]>([]);
+  const favorites = useActionFavorites();
+  const { favoriteKeys } = favorites;
 
   function selectTab(value: string) {
     if (value === 'all' || value === 'suggested' || value === 'favorites') {
       setTab(value);
     }
-  }
-
-  useEffect(() => {
-    setFavoriteKeys(readFavoriteKeys());
-  }, []);
-
-  function toggleFavorite(actionKey: string) {
-    toast.success(favoriteKeys.includes(actionKey) ? 'Removed from favorites' : 'Added to favorites');
-    setFavoriteKeys((current) => {
-      const next = current.includes(actionKey)
-        ? current.filter((key) => key !== actionKey)
-        : [...current, actionKey];
-      writeFavoriteKeys(next);
-      return next;
-    });
   }
 
   const matched = actions.filter((action) => actionMatchesSearch(action, search));
@@ -251,46 +212,26 @@ export function EnrichmentPicker<T extends EnrichmentPickerAction>({
         <>
           {visible.map((action) => {
             const actionKey = action.actionKey || action.id;
-            const favoriteKey = favoriteKeys.find((key) => key === actionKey || key === action.id);
-            const favorited = favoriteKey !== undefined;
+            const favorite = <ActionFavoriteButton actionKey={action.actionKey} actionId={action.id} favorites={favorites} />;
             return (
               <div
                 key={actionKey}
-                className="relative [&>button:first-child]:pr-10"
                 data-action-key={actionKey}
               >
                 {renderAction ? (
-                  renderAction(action)
+                  renderAction(action, favorite)
                 ) : (
-                  <button
-                    type="button"
-                    className="w-full text-left text-sm"
-                    onClick={() => onPick?.(action)}
-                  >
-                    {action.displayName}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      className="w-full text-left text-sm"
+                      onClick={() => onPick?.(action)}
+                    >
+                      {action.displayName}
+                    </button>
+                    {favorite}
+                  </div>
                 )}
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  className="absolute right-2 top-2"
-                  aria-pressed={favorited}
-                  aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
-                  disabled={!actionKey}
-                  onClick={() => {
-                    if (actionKey) toggleFavorite(favoriteKey ?? actionKey);
-                  }}
-                >
-                  <Star
-                    aria-hidden="true"
-                    className={
-                      favorited
-                        ? 'h-4 w-4 fill-warning text-warning'
-                        : 'h-4 w-4 text-muted-foreground'
-                    }
-                  />
-                </Button>
               </div>
             );
           })}

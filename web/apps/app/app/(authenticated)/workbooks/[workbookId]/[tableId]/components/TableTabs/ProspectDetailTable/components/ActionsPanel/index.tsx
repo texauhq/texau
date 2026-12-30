@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@repo/design-system/components/ui/button";
-import { Input } from "@repo/design-system/components/ui/input";
 import { Separator } from "@repo/design-system/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@repo/design-system/components/ui/toggle-group";
 import { ChevronLeft, X } from "lucide-react";
@@ -11,6 +10,7 @@ import type { ImportCreateRequest, ImportUploadResponse, TableColumn } from "@/s
 import type { IntegrationProvider } from "@/services/integrationsApi";
 import { useActiveWorkspace } from "@/hooks/useActiveWorkspace";
 import { useBilling } from "@/store/hooks/useBilling";
+import { ActionsSearchHeader } from "./ActionsSearchHeader";
 import { useBillingEnabled } from "@/providers/CapabilitiesProvider";
 import { type ChipCategory, type SubViewHeaderState, ALL_CHIPS, CHIP_LABELS, UpgradeLockView } from "./shared";
 import { EditColumnForm } from "./EditColumnForm";
@@ -343,8 +343,8 @@ const ActionsPanelComponent: FC<ActionsPanelProps> = ({
         <div className="flex h-full shrink-0 flex-col overflow-hidden border-l bg-background">
             {/* Sticky header */}
             <div className="flex shrink-0 flex-col bg-background">
-                <div className="flex items-center justify-between px-4 py-3">
-                    {isInAnySubView ? (
+                {isInAnySubView ? (
+                    <div className="flex items-center justify-between px-4 py-3">
                         <div className="flex items-center gap-2 min-w-0">
                             <Button
                                 variant="ghost"
@@ -361,61 +361,38 @@ const ActionsPanelComponent: FC<ActionsPanelProps> = ({
                             )}
                             <span className="truncate text-sm font-semibold">{subViewHeader!.title}</span>
                         </div>
-                    ) : (
-                        <span className="text-sm font-semibold">Actions</span>
-                    )}
-                    <Button size="icon-sm" variant="ghost" onClick={handleClose} aria-label="Close" className="size-6 shrink-0" data-tour="actions-panel-close-btn">
-                        <X className="h-4 w-4" />
-                    </Button>
-                </div>
+                        <Button size="icon-sm" variant="ghost" onClick={handleClose} aria-label="Close" className="size-6 shrink-0" data-tour="actions-panel-close-btn">
+                            <X className="h-4 w-4" />
+                        </Button>
+                    </div>
+                ) : (
+                    <ActionsSearchHeader
+                        search={search}
+                        searchInputRef={searchInputRef}
+                        onSearchChange={setSearch}
+                        onClose={handleClose}
+                    />
+                )}
 
                 {!isInAnySubView && (
-                    <>
-                        <div className="px-4 pb-3">
-                            <div className="relative">
-                                <Input
-                                    ref={searchInputRef}
-                                    icon="Search"
-                                    placeholder="Search by name, category, or keyword…"
-                                    value={search}
-                                    onChange={(e) => setSearch(e.target.value)}
-                                    inputClassName={`text-xs placeholder:text-xs ${search ? 'pr-8' : ''}`}
-                                    aria-label="Search actions"
-                                    data-tour="actions-search-input"
-                                />
-                                {search && (
-                                    <Button
-                                        type="button"
-                                        variant="ghost"
-                                        size="icon-sm"
-                                        onClick={() => setSearch('')}
-                                        aria-label="Clear search"
-                                        className="absolute right-0.5 top-1/2 -translate-y-1/2"
-                                    >
-                                        <X className="h-3.5 w-3.5" />
-                                    </Button>
-                                )}
-                            </div>
-                        </div>
-                        <div className="overflow-x-auto px-4 pb-3 [scrollbar-width:none]">
-                            <ToggleGroup
-                                type="single"
-                                variant="outline"
-                                size="sm"
-                                aria-label="Action category"
-                                value={activeChip}
-                                onValueChange={(value) => {
-                                    if (value) handleChipChange(value as ChipCategory);
-                                }}
-                            >
-                                {ALL_CHIPS.map((chip) => (
-                                    <ToggleGroupItem key={chip} value={chip} className="w-auto flex-none shrink-0 whitespace-nowrap px-3 text-xs">
-                                        {CHIP_LABELS[chip]}
-                                    </ToggleGroupItem>
-                                ))}
-                            </ToggleGroup>
-                        </div>
-                    </>
+                    <div className="overflow-x-auto px-4 pb-3 [scrollbar-width:none]">
+                        <ToggleGroup
+                            type="single"
+                            variant="outline"
+                            size="sm"
+                            aria-label="Action category"
+                            value={activeChip}
+                            onValueChange={(value) => {
+                                if (value) handleChipChange(value as ChipCategory);
+                            }}
+                        >
+                            {ALL_CHIPS.map((chip) => (
+                                <ToggleGroupItem key={chip} value={chip} className="w-auto flex-none shrink-0 whitespace-nowrap px-3 text-xs">
+                                    {CHIP_LABELS[chip]}
+                                </ToggleGroupItem>
+                            ))}
+                        </ToggleGroup>
+                    </div>
                 )}
 
                 <Separator />

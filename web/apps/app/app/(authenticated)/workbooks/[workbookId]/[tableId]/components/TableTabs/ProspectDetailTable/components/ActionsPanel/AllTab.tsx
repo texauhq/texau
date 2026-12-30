@@ -10,6 +10,7 @@ import type { Action, TableColumn } from "@/services/types";
 import { ACTIVE_ACTIONS_FILTER, mergeSearchResults, searchTerms } from "@/lib/actionSearch";
 import { groupByGoal, gtmRank } from "../v3/EnrichmentPanel";
 import { isChecklistEnrichment } from "./EnrichmentsTab";
+import { ActionFavoriteButton, useActionFavorites } from "./actionFavorites";
 import { AI_HTTP_ITEMS, type SubViewHeaderState, type ActionSaveConfig, type CreditBadge, ApiActionCard, ApiActionDetailView, SourceItemCard, UpgradeLockView, useSaveActionColumn } from "./shared";
 import { AiColumnPanelContent } from "../../../MenuModalBody/AIColumnModal/AiColumnPanelContent";
 import { HttpColumnForm } from "../../../MenuModalBody/HttpColumnModal/HttpColumnForm";
@@ -44,6 +45,21 @@ export const AllTab: FC<AllTabProps> = ({
     const { saveActionColumn, isSaving, saveError } = useSaveActionColumn(tableId);
     const { subscription } = useBilling();
     const billing = useBillingEnabled();
+    const favorites = useActionFavorites();
+
+    function renderActionCard(action: Action, dataTour?: string) {
+        return (
+            <ApiActionCard
+                key={action.id}
+                action={action}
+                onClick={() => setSelectedAllAction(action)}
+                dataTour={dataTour}
+                favorite={isChecklistEnrichment(action) && (
+                    <ActionFavoriteButton actionKey={action.actionKey} actionId={action.id} favorites={favorites} />
+                )}
+            />
+        );
+    }
 
     // Same gate as the column header's "+" insert menu (useAgColumnDefs.tsx)
     const isHttpColumnLocked = billing && !subscription?.entitlements?.httpApiEnabled;
@@ -299,14 +315,7 @@ export const AllTab: FC<AllTabProps> = ({
                             <div className="text-xs font-semibold text-muted-foreground">
                                 Results
                             </div>
-                            {searchApiResults.map((action, index) => (
-                                <ApiActionCard
-                                    key={action.id}
-                                    action={action}
-                                    onClick={() => setSelectedAllAction(action)}
-                                    dataTour={index === 0 ? "actions-first-result" : undefined}
-                                />
-                            ))}
+                            {searchApiResults.map((action, index) => renderActionCard(action, index === 0 ? "actions-first-result" : undefined))}
                         </>
                     ) : (
                         <div className="flex flex-col gap-3">
@@ -318,9 +327,7 @@ export const AllTab: FC<AllTabProps> = ({
                                     <div className="text-xs font-semibold text-muted-foreground">
                                         Can&apos;t find what you&apos;re looking for? Here&apos;s some you might like
                                     </div>
-                                    {searchApiSuggested.map(action => (
-                                        <ApiActionCard key={action.id} action={action} onClick={() => setSelectedAllAction(action)} />
-                                    ))}
+                                    {searchApiSuggested.map(action => renderActionCard(action))}
                                 </>
                             )}
                         </div>
@@ -339,9 +346,7 @@ export const AllTab: FC<AllTabProps> = ({
                         allGroups.map(([goal, list]) => (
                             <div key={goal} className="flex flex-col gap-2">
                                 <p className="text-xs font-semibold text-muted-foreground">{goal}</p>
-                                {list.map(action => (
-                                    <ApiActionCard key={action.id} action={action} onClick={() => setSelectedAllAction(action)} />
-                                ))}
+                                {list.map(action => renderActionCard(action))}
                             </div>
                         ))
                     )}

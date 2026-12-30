@@ -481,16 +481,16 @@ export const SourceItemCard: FC<{
             aria-disabled={disabled || undefined}
             className={
                 disabled
-                    ? "group flex w-full cursor-not-allowed items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-left opacity-50"
-                    : "group flex w-full items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-left transition-all duration-150 hover:bg-accent hover:border-border/80 active:scale-[0.99]"
+                    ? "group flex w-full cursor-not-allowed flex-col gap-1 rounded-lg border bg-card px-3 py-2.5 text-left opacity-50"
+                    : "group flex w-full flex-col gap-1 rounded-lg border bg-card px-3 py-2.5 text-left transition-all duration-150 hover:bg-accent hover:border-border/80 active:scale-[0.99]"
             }
         >
-            <span className="grid size-6 shrink-0 place-items-center text-muted-foreground transition-colors group-hover:text-foreground">{item.icon}</span>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-sm font-medium leading-tight">{item.label}</span>
-                <span className="text-xs text-muted-foreground leading-snug">{item.description}</span>
+            <span className="flex w-full items-start gap-2">
+                <span className="grid size-5 shrink-0 place-items-center text-muted-foreground transition-colors group-hover:text-foreground">{item.icon}</span>
+                <span title={item.label} className="line-clamp-2 min-w-0 flex-1 break-words text-sm font-medium leading-5">{item.label}</span>
+                {resolvedBadge && <span className="mt-5 self-end"><CreditBadgeDisplay badge={resolvedBadge} /></span>}
             </span>
-            {resolvedBadge && <CreditBadgeDisplay badge={resolvedBadge} />}
+            <span className="w-full text-xs leading-snug text-muted-foreground">{item.description}</span>
         </button>
     );
 
@@ -557,7 +557,15 @@ export const UpgradeLockView: FC<{ description: string }> = ({ description }) =>
 };
 
 // Card for real API actions (CRM actions)
-export const ApiActionCard: FC<{ action: Action; onClick: () => void; dataTour?: string; disabled?: boolean; disabledReason?: string }> = ({ action, onClick, dataTour, disabled, disabledReason }) => {
+export const ApiActionCard: FC<{
+    action: Action;
+    onClick: () => void;
+    dataTour?: string;
+    disabled?: boolean;
+    disabledReason?: string;
+    favorite?: ReactNode;
+}> = ({ action, onClick, dataTour, disabled, disabledReason, favorite }) => {
+    const titleId = useId();
     const v3 = useV3();
     const billing = useBillingEnabled();
     const { richApiRequired } = useCapabilities();
@@ -573,37 +581,47 @@ export const ApiActionCard: FC<{ action: Action; onClick: () => void; dataTour?:
     const rateSkip = !v3 || !workspaceId;
     const { data: rates } = useFillRatesQuery(workspaceId ?? "", { skip: rateSkip });
     const fill = rateSkip ? null : fillRatePercent(action.id, rates?.workspace, rates?.global);
+    const costBadge = v3 ? v3Badge : badge;
+    const costLabel = v3 ? actionCostLabel(true, billedProviderName(action, richApiRequired), credits, unit, hostedMoney) : "";
 
     return (
-        <button
-            type="button"
-            onClick={onClick}
-            disabled={disabled}
-            title={disabled ? disabledReason : undefined}
-            data-tour={dataTour}
-            data-action-id={action.id}
-            className={`group flex w-full items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-left transition-all duration-150 ${disabled ? "cursor-not-allowed opacity-50" : "hover:bg-accent hover:border-border/80 active:scale-[0.99]"}`}
+        <div
+            className={`relative flex w-full flex-col gap-1 rounded-lg border bg-card px-3 py-2.5 text-left transition-all duration-150 ${disabled ? "cursor-not-allowed opacity-50" : "hover:bg-accent hover:border-border/80 has-[button:active]:scale-[0.99]"}`}
         >
-            <span className="grid size-6 shrink-0 place-items-center">
-                <AssetIcon
-                    src={action.iconUrl}
-                    alt={action.displayName}
-                    className="size-5 rounded object-contain"
-                    fallback={<Database className="size-4 text-muted-foreground" />}
-                />
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-sm font-medium leading-tight">{action.displayName}</span>
-                <span className="text-xs text-muted-foreground leading-snug line-clamp-2">{catalogDescription(action.description, richApiRequired)}</span>
-                {v3 && actionCostLabel(true, billedProviderName(action, richApiRequired), credits, unit, hostedMoney) !== "" && (
-                    <span className="text-xs text-muted-foreground/80 leading-snug">{actionCostLabel(true, billedProviderName(action, richApiRequired), credits, unit, hostedMoney)}</span>
+            <button
+                type="button"
+                onClick={onClick}
+                disabled={disabled}
+                aria-labelledby={titleId}
+                title={disabled ? disabledReason : action.displayName}
+                data-tour={dataTour}
+                data-action-id={action.id}
+                className="absolute inset-0 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed"
+            />
+            <div className="flex items-start gap-2">
+                <span className="grid size-5 shrink-0 place-items-center">
+                    <AssetIcon
+                        src={action.iconUrl}
+                        alt=""
+                        className="size-5 rounded object-contain"
+                        fallback={<Database className="size-4 text-muted-foreground" />}
+                    />
+                </span>
+                <span id={titleId} className="line-clamp-2 min-w-0 flex-1 break-words text-sm font-medium leading-5">{action.displayName}</span>
+                {(favorite || costBadge) && (
+                    <div className="mt-4 flex shrink-0 items-center gap-1 self-end">
+                        {favorite}
+                        {costBadge && <CreditBadgeDisplay badge={costBadge} title={v3 && action.pricingConfig?.credits?.success_only ? "Charged only on a match" : undefined} />}
+                    </div>
                 )}
+            </div>
+            <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="line-clamp-2 text-xs leading-snug text-muted-foreground">{catalogDescription(action.description, richApiRequired)}</span>
+                {costLabel && <span className="text-xs text-muted-foreground/80 leading-snug">{costLabel}</span>}
                 {richApiRate && <span className="text-xs text-muted-foreground/80 leading-snug">{richApiRate}</span>}
                 {fill !== null && <span className="text-xs text-muted-foreground/80 leading-snug">{fill}% found</span>}
-            </span>
-            {!v3 && <CreditBadgeDisplay badge={badge} />}
-            {v3 && v3Badge && <CreditBadgeDisplay badge={v3Badge} title={action.pricingConfig?.credits?.success_only ? "Charged only on a match" : undefined} />}
-        </button>
+            </div>
+        </div>
     );
 };
 

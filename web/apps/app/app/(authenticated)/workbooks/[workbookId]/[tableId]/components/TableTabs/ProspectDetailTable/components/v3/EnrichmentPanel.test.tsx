@@ -721,7 +721,7 @@ test('hosted: a run refused for a missing RichAPI key never asks for one', async
   expect(toastError).toHaveBeenCalledWith('The run did not start.');
 });
 
-test('[QA22] favourite star button sits inside the card wrapper without triggering card click', () => {
+test('[QA22] a favorite can be toggled from the card without opening it', () => {
   installStorage();
   toastSuccess.mockClear();
   const onCardClick = vi.fn();
@@ -729,28 +729,18 @@ test('[QA22] favourite star button sits inside the card wrapper without triggeri
     <EnrichmentPicker
       actions={pickerActions}
       search=""
-      renderAction={(action) => (
-        <button
-          type="button"
-          data-testid={`card-${action.actionKey}`}
-          onClick={onCardClick}
-        >
-          {action.displayName}
-        </button>
+      renderAction={(action, favorite) => (
+        <>
+          <button type="button" onClick={onCardClick}>
+            {action.displayName}
+          </button>
+          {favorite}
+        </>
       )}
     />
   );
-  const card = screen.getByTestId('card-email');
-  const cardWrapper = card.parentElement as HTMLElement;
   const row = document.querySelector('[data-action-key="email"]') as HTMLElement;
   const starButton = within(row).getByRole('button', { name: 'Add to favorites' });
-  expect(cardWrapper.contains(starButton)).toBe(true);
-  expect(cardWrapper.className).toContain('relative');
-  expect(cardWrapper.className).not.toContain('pr-8');
-  expect(cardWrapper.className).toContain('[&>button:first-child]:pr-10');
-  expect(starButton.className).toContain('absolute');
-  expect(starButton.className).toContain('right-2');
-  expect(starButton.className).toContain('top-2');
 
   fireEvent.click(starButton);
   expect(onCardClick).not.toHaveBeenCalled();

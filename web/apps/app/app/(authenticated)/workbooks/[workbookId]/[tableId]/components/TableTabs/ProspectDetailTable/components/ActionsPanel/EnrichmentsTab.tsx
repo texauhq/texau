@@ -365,8 +365,8 @@ export const EnrichmentsTab: FC<EnrichmentsTabProps> = ({
                 leading={filteredFixedItems.length > 0 ? filteredFixedItems.map(item => (
                     <SourceItemCard key={item.id} item={item} onClick={() => handleFixedItemClick(item.id)} />
                 )) : null}
-                renderAction={(action) => (
-                    <ApiActionCard action={action} onClick={() => setSelectedEnrichmentAction(action)} />
+                renderAction={(action, favorite) => (
+                    <ApiActionCard action={action} favorite={favorite} onClick={() => setSelectedEnrichmentAction(action)} />
                 )}
                 empty={empty}
             />
