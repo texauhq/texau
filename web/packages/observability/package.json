@@ -20,19 +20,19 @@
     "./status": "./status/index.tsx"
   },
   "dependencies": {
-    "@logtail/next": "^0.2.0",
+    "@logtail/next": "^0.5.1",
     "@reduxjs/toolkit": "^2.9.0",
     "@sentry/nextjs": "^10.78.0",
     "@t3-oss/env-nextjs": "^0.13.4",
-    "react": "^19.2.1",
+    "react": "^19.3.1",
     "server-only": "^0.0.1",
     "zod": "^4.6.6"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "@types/node": "22.15.21",
-    "@types/react": "19.2.7",
-    "@types/react-dom": "19.2.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "typescript": "^5.8.3"
   }
 }
